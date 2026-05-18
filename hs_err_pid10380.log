@@ -1,0 +1,2255 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x0000000066b1de71, pid=10380, tid=12772
+#
+# JRE version: Java(TM) SE Runtime Environment (17.0.18+8) (build 17.0.18+8-LTS-264)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (17.0.18+8-LTS-264, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, windows-amd64)
+# Problematic frame:
+# C  [gdx-box2d64.dll+0x1de71]
+#
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+# If you would like to submit a bug report, please visit:
+#   https://bugreport.java.com/bugreport/crash.jsp
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant com.angrybirds.DesktopLauncher
+
+Host: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz, 8 cores, 19G,  Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+Time: Mon May 18 12:06:40 2026 W. Central Africa Standard Time elapsed time: 116.573092 seconds (0d 0h 1m 56s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000001c7f6a93f40):  JavaThread "main" [_thread_in_native, id=12772, stack(0x000000bc91b00000,0x000000bc91c00000)]
+
+Stack: [0x000000bc91b00000,0x000000bc91c00000],  sp=0x000000bc91bfed30,  free space=1019k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [gdx-box2d64.dll+0x1de71]
+
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+j  com.badlogic.gdx.physics.box2d.Body.jniSetActive(JZ)V+0
+j  com.badlogic.gdx.physics.box2d.Body.setActive(Z)V+10
+j  com.angrybirds.entities.Bird.launch(Lcom/badlogic/gdx/math/Vector2;)V+12
+j  com.angrybirds.entities.Slingshot.releaseBird()V+75
+j  com.angrybirds.game.GameInputProcessor.touchUp(IIII)Z+22
+j  com.badlogic.gdx.InputMultiplexer.touchUp(IIII)Z+41
+J 1249 c1 com.badlogic.gdx.InputEventQueue.drain(Lcom/badlogic/gdx/InputProcessor;)V (379 bytes) @ 0x000001c7802188fc [0x000001c780218260+0x000000000000069c]
+J 1753 c2 com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update()Z (217 bytes) @ 0x000001c787bd04fc [0x000001c787bcfe80+0x000000000000067c]
+j  com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop()V+111
+j  com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lcom/badlogic/gdx/ApplicationListener;Lcom/badlogic/gdx/backends/lwjgl3/Lwjgl3ApplicationConfiguration;)V+269
+j  com.angrybirds.DesktopLauncher.main([Ljava/lang/String;)V+52
+v  ~StubRoutines::call_stub
+
+siginfo: EXCEPTION_ACCESS_VIOLATION (0xc0000005), reading address 0x000001c7ee96b2a8
+
+
+Registers:
+RAX=0x000001c7ee952010, RBX=0x000001c7df7ed438, RCX=0x000001c7ee9287f0, RDX=0x0000000000000001
+RSP=0x000000bc91bfed30, RBP=0x0000000000000001, RSI=0x000001c7ee9287f0, RDI=0x00000000000301ac
+R8 =0x000001c7ee9287f0, R9 =0x0000000000000001, R10=0x000001c78753d5a7, R11=0x0000000000000102
+R12=0x0000000000000000, R13=0x000001c7df7ed438, R14=0x000000bc91bfee40, R15=0x000001c7f6a93f40
+RIP=0x0000000066b1de71, EFLAGS=0x0000000000010206
+
+
+Register to memory mapping:
+
+RIP=0x0000000066b1de71 gdx-box2d64.dll
+RAX=0x000001c7ee952010 points into unknown readable memory: 0x000001c7f6bb0150 | 50 01 bb f6 c7 01 00 00
+RBX={method} {0x000001c7df7ed440} 'jniSetActive' '(JZ)V' in 'com/badlogic/gdx/physics/box2d/Body'
+RCX=0x000001c7ee9287f0 points into unknown readable memory: 0x0000000600000002 | 02 00 00 00 06 00 00 00
+RDX=0x0000000000000001 is an unknown value
+RSP=0x000000bc91bfed30 is pointing into the stack for thread: 0x000001c7f6a93f40
+RBP=0x0000000000000001 is an unknown value
+RSI=0x000001c7ee9287f0 points into unknown readable memory: 0x0000000600000002 | 02 00 00 00 06 00 00 00
+RDI=0x00000000000301ac is an unknown value
+R8 =0x000001c7ee9287f0 points into unknown readable memory: 0x0000000600000002 | 02 00 00 00 06 00 00 00
+R9 =0x0000000000000001 is an unknown value
+R10=0x000001c78753d5a7 is at code_begin+935 in an Interpreter codelet
+method entry point (kind = native)  [0x000001c78753d200, 0x000001c78753db60]  2400 bytes
+R11=0x0000000000000102 is an unknown value
+R12=0x0 is NULL
+R13={method} {0x000001c7df7ed440} 'jniSetActive' '(JZ)V' in 'com/badlogic/gdx/physics/box2d/Body'
+R14=0x000000bc91bfee40 is pointing into the stack for thread: 0x000001c7f6a93f40
+R15=0x000001c7f6a93f40 is a thread
+
+
+Top of Stack: (sp=0x000000bc91bfed30)
+0x000000bc91bfed30:   000000bc91bff010 000000bc91bfef10
+0x000000bc91bfed40:   0000000000000001 000001c7eb1f0080
+0x000000bc91bfed50:   0000000000000000 000001c7df7ed438
+0x000000bc91bfed60:   0000000000000000 00000000000301ac
+0x000000bc91bfed70:   000000bc91bfee08 000001c78753d5d6
+0x000000bc91bfed80:   000001c7e39903e0 0000000000000000
+0x000000bc91bfed90:   000001c7e6c95c10 00007ff8c2840807
+0x000000bc91bfeda0:   0000000000000000 0000000000000000
+0x000000bc91bfedb0:   000001c7e6aba1a0 000001c7e6c95c10
+0x000000bc91bfedc0:   000000bc91bfedc0 0000000000000000
+0x000000bc91bfedd0:   000000bc91bfee40 000001c7df7ede58
+0x000000bc91bfede0:   0000000000000000 00000006d53f7f78
+0x000000bc91bfedf0:   000001c7df7ed438 0000000000000000
+0x000000bc91bfee00:   000000bc91bfee28 000000bc91bfee90
+0x000000bc91bfee10:   000001c7875394f0 0000000000000000
+0x000000bc91bfee20:   000001c78753af57 0000000000000001 
+
+Instructions: (pc=0x0000000066b1de71)
+0x0000000066b1dd71:   89 d8 48 8b 5b 18 48 8b 50 08 48 8b 46 58 48 8d
+0x0000000066b1dd81:   88 a0 92 01 00 e8 75 04 00 00 48 85 db 75 e0 48
+0x0000000066b1dd91:   8b 46 58 48 8b 7e 70 48 c7 86 88 00 00 00 00 00
+0x0000000066b1dda1:   00 00 48 8d a8 a0 92 01 00 48 85 ff 74 3b 90 8b
+0x0000000066b1ddb1:   47 30 85 c0 7e 2a 8d 70 ff 31 db 48 83 c6 01 48
+0x0000000066b1ddc1:   c1 e6 05 0f 1f 40 00 48 8b 47 28 48 89 e9 8b 54
+0x0000000066b1ddd1:   18 1c 48 83 c3 20 e8 c4 58 fe ff 48 39 de 75 e7
+0x0000000066b1dde1:   48 8b 7f 08 48 85 ff 75 c6 48 83 c4 28 5b 5e 5f
+0x0000000066b1ddf1:   5d c3 0f 1f 44 00 00 41 b8 73 00 00 00 48 8d 15
+0x0000000066b1de01:   3b 3f 02 00 48 8d 0d 9a 40 02 00 ff 15 a2 85 03
+0x0000000066b1de11:   00 48 8b 46 58 f6 80 98 92 01 00 02 0f 84 fb fe
+0x0000000066b1de21:   ff ff 48 83 c4 28 5b 5e 5f 5d c3 48 8b 46 2c f3
+0x0000000066b1de31:   0f 10 46 38 48 89 f1 48 c7 46 40 00 00 00 00 c7
+0x0000000066b1de41:   46 48 00 00 00 00 48 89 46 24 f3 0f 11 46 34 e8
+0x0000000066b1de51:   db fd ff ff e9 e0 fe ff ff 66 0f 1f 44 00 00 55
+0x0000000066b1de61:   57 56 53 48 83 ec 28 48 8b 41 58 48 89 ce 89 d5
+0x0000000066b1de71:   f6 80 98 92 01 00 02 0f 85 ca 00 00 00 0f b7 46
+0x0000000066b1de81:   04 89 c2 66 c1 ea 05 83 e2 01 40 38 d5 74 3f 48
+0x0000000066b1de91:   8b 7e 58 48 8b 5e 70 48 81 c7 a0 92 01 00 40 84
+0x0000000066b1dea1:   ed 74 3c 83 c8 20 66 89 46 04 48 85 db 74 1f 48
+0x0000000066b1deb1:   83 c6 0c 0f 1f 40 00 48 89 d9 49 89 f0 48 89 fa
+0x0000000066b1dec1:   e8 8a 0a 00 00 48 8b 5b 08 48 85 db 75 e9 48 83
+0x0000000066b1ded1:   c4 28 5b 5e 5f 5d c3 0f 1f 84 00 00 00 00 00 83
+0x0000000066b1dee1:   e0 df 66 89 46 04 48 85 db 74 18 0f 1f 40 00 48
+0x0000000066b1def1:   89 d9 48 89 fa e8 f5 0a 00 00 48 8b 5b 08 48 85
+0x0000000066b1df01:   db 75 ec 48 8b 9e 88 00 00 00 48 85 db 74 20 48
+0x0000000066b1df11:   89 d8 48 8b 5b 18 48 8b 50 08 48 8b 46 58 48 8d
+0x0000000066b1df21:   88 a0 92 01 00 e8 d5 02 00 00 48 85 db 75 e0 48
+0x0000000066b1df31:   c7 86 88 00 00 00 00 00 00 00 48 83 c4 28 5b 5e
+0x0000000066b1df41:   5f 5d c3 0f 1f 40 00 41 b8 c8 01 00 00 48 8d 15
+0x0000000066b1df51:   eb 3d 02 00 48 8d 0d 4a 3f 02 00 ff 15 52 84 03
+0x0000000066b1df61:   00 e9 17 ff ff ff 90 0f 1f 84 00 00 00 00 00 0f 
+
+
+Stack slot to memory mapping:
+stack at sp + 0 slots: 0x000000bc91bff010 is pointing into the stack for thread: 0x000001c7f6a93f40
+stack at sp + 1 slots: 0x000000bc91bfef10 is pointing into the stack for thread: 0x000001c7f6a93f40
+stack at sp + 2 slots: 0x0000000000000001 is an unknown value
+stack at sp + 3 slots: 0x000001c7eb1f0080 points into unknown readable memory: 0x00007ff8c300e22c | 2c e2 00 c3 f8 7f 00 00
+stack at sp + 4 slots: 0x0 is NULL
+stack at sp + 5 slots: {method} {0x000001c7df7ed440} 'jniSetActive' '(JZ)V' in 'com/badlogic/gdx/physics/box2d/Body'
+stack at sp + 6 slots: 0x0 is NULL
+stack at sp + 7 slots: 0x00000000000301ac is an unknown value
+
+
+Compiled method (c1)  116816 1249   !   3       com.badlogic.gdx.InputEventQueue::drain (379 bytes)
+ total in heap  [0x000001c780217f90,0x000001c780219878] = 6376
+ relocation     [0x000001c7802180e8,0x000001c780218258] = 368
+ main code      [0x000001c780218260,0x000001c780219080] = 3616
+ stub code      [0x000001c780219080,0x000001c780219158] = 216
+ oops           [0x000001c780219158,0x000001c780219160] = 8
+ metadata       [0x000001c780219160,0x000001c780219188] = 40
+ scopes data    [0x000001c780219188,0x000001c780219450] = 712
+ scopes pcs     [0x000001c780219450,0x000001c7802197b0] = 864
+ dependencies   [0x000001c7802197b0,0x000001c7802197b8] = 8
+ handler table  [0x000001c7802197b8,0x000001c780219830] = 120
+ nul chk table  [0x000001c780219830,0x000001c780219878] = 72
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue'
+  # this:     rdx:rdx   = 'com/badlogic/gdx/InputEventQueue'
+  # parm0:    r8:r8     = 'com/badlogic/gdx/InputProcessor'
+  #           [sp+0xe0]  (sp of caller)
+  0x000001c780218260: 448b 5208 | 49bb 0000 | 009e c701 | 0000 4d03 | d34c 3bd0 
+
+  0x000001c780218274: ;   {runtime_call ic_miss_stub}
+  0x000001c780218274: 0f85 0648 | 3607 660f | 1f44 0000 
+[Verified Entry Point]
+  0x000001c780218280: 8984 2400 | 90ff ff55 | 4881 ecd0 | 0000 0048 | 8954 2468 | 4c89 4424 
+
+  0x000001c780218298: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218298: 7048 b8c8 | c87a dfc7 | 0100 0044 | 8b88 cc00 | 0000 4183 | c102 4489 | 88cc 0000 | 0041 81e1 
+  0x000001c7802182b8: fe07 0000 | 4183 f900 | 0f84 740a | 0000 4c8d | 8c24 b800 | 0000 4989 | 5108 488b | 0248 83c8 
+  0x000001c7802182d8: 0149 8901 | f04c 0fb1 | 0a0f 8412 | 0000 0048 | 2bc4 4825 | 07f0 ffff | 4989 010f | 8562 0a00 
+  0x000001c7802182f8: 0049 83f8 
+
+  0x000001c7802182fc: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c7802182fc: 0049 b9c8 | c87a dfc7 | 0100 0048 | bf20 0100 | 0000 0000 | 000f 840a | 0000 0048 | bf10 0100 
+  0x000001c78021831c: 0000 0000 | 0049 8b34 | 3948 8d76 | 0149 8934 | 390f 848e | 0800 008b | 7218 48c1 | e603 448b 
+  0x000001c78021833c: 4a0c 49c1 | e103 483b | 0648 8bfe 
+
+  0x000001c780218348: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218348: 48bb c8c8 | 7adf c701 
+
+  0x000001c780218350: ;   {metadata('com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218350: 0000 49ba | 7810 029f | c701 0000 | 4c89 9378 | 0100 0048 | 8383 8001 
+
+  0x000001c780218368: ;   {metadata(method data for {method} {0x000001c7df562bc0} 'addAll' '(Lcom/badlogic/gdx/utils/IntArray;)V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218368: 0000 0148 | bf30 cf7a | dfc7 0100 | 008b 9fcc | 0000 0083 | c302 899f | cc00 0000 | 81e3 feff 
+  0x000001c780218388: 1f00 83fb | 000f 84e0 | 0900 0041 | 8b79 1448 | c1e7 0341 | 8b59 0c4c 
+
+  0x000001c7802183a0: ;   {metadata(method data for {method} {0x000001c7df562bc0} 'addAll' '(Lcom/badlogic/gdx/utils/IntArray;)V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c7802183a0: 8bce 48b8 | 30cf 7adf | c701 0000 
+
+  0x000001c7802183ac: ;   {metadata('com/badlogic/gdx/utils/IntArray')}
+  0x000001c7802183ac: 49ba 7810 | 029f c701 | 0000 4c89 | 9020 0100 | 0048 8380 | 2801 0000 | 014c 8bc7 | 41b9 0000 
+  0x000001c7802183cc: 0000 488b | fb48 8bd6 
+
+  0x000001c7802183d4: ;   {optimized virtual_call}
+  0x000001c7802183d4: 6666 90e8 
+
+  0x000001c7802183d8: ; ImmutableOopMap {[112]=Oop [104]=Oop [192]=Oop }
+                      ;*invokevirtual addAll {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.utils.IntArray::addAll@10 (line 109)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@26 (line 46)
+  0x000001c7802183d8: c4bf 0800 | 488b 5424 | 688b 420c | 48c1 e003 
+
+  0x000001c7802183e8: ; implicit exception: dispatches to 0x000001c780218d99
+  0x000001c7802183e8: 483b 0048 
+
+  0x000001c7802183ec: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c7802183ec: 8bc8 48be | c8c8 7adf | c701 0000 
+
+  0x000001c7802183f8: ;   {metadata('com/badlogic/gdx/utils/IntArray')}
+  0x000001c7802183f8: 49ba 7810 | 029f c701 | 0000 4c89 | 96b0 0100 | 0048 8386 | b801 0000 
+
+  0x000001c780218410: ;   {metadata(method data for {method} {0x000001c7df564608} 'clear' '()V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218410: 0148 b920 | 1379 dfc7 | 0100 008b | b1cc 0000 | 0083 c602 | 89b1 cc00 | 0000 81e6 | feff 1f00 
+  0x000001c780218430: 83fe 000f | 8465 0900 | 00c7 400c | 0000 0000 | 488d 8424 | b800 0000 | 488b 0848 | 85c9 0f84 
+  0x000001c780218450: 0f00 0000 | 488b 7008 | f048 0fb1 | 0e0f 855c 
+
+  0x000001c780218460: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218460: 0900 0048 | b9c8 c87a | dfc7 0100 | 00ff 81d8 | 0100 008b | 4a18 48c1 | e103 8b71 | 1448 c1e6 
+  0x000001c780218480: 0348 89b4 | 2480 0000 | 008b 790c | 897c 247c | bb00 0000 | 004c 8b44 | 2470 660f | 1f44 0000 
+  0x000001c7802184a0: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c7802184a0: 3bdf 48b9 | c8c8 7adf | c701 0000 | 48b8 f001 | 0000 0000 | 0000 0f8d | 0a00 0000 | 48b8 0002 
+  0x000001c7802184c0: 0000 0000 | 0000 4c8b | 0c01 4d8d | 4901 4c89 | 0c01 0f8d | 7406 0000 
+
+  0x000001c7802184d8: ; implicit exception: dispatches to 0x000001c780218dda
+  0x000001c7802184d8: 3b5e 0c0f | 8303 0900 | 0048 63cb | 8b44 8e10 | ffc3 3b5e | 0c0f 83ff | 0800 0048 | 63cb 8b4c 
+  0x000001c7802184f8: 8e10 ffc3 | 4c8b cb41 | ffc1 3b5e | 0c0f 83f5 | 0800 0048 | 63db 8b5c | 9e10 4c63 | d9b9 2000 
+  0x000001c780218518: 0000 49d3 | e348 63db | 49ba ffff | ffff 0000 | 0000 4923 | da4c 0bdb | 4c89 5a10 
+
+  0x000001c780218534: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218534: 48bb c8c8 | 7adf c701 | 0000 48b9 | 1802 0000 | 0000 0000 | 83f8 ff4c | 8bd9 48b9 | 2802 0000 
+  0x000001c780218554: 0000 0000 | 490f 45cb | 83f8 004c | 8bd9 48b9 | 3802 0000 | 0000 0000 | 490f 45cb | 83f8 014c 
+  0x000001c780218574: 8bd9 48b9 | 4802 0000 | 0000 0000 | 490f 45cb | 83f8 024c | 8bd9 48b9 | 5802 0000 | 0000 0000 
+  0x000001c780218594: 490f 45cb | 83f8 034c | 8bd9 48b9 | 6802 0000 | 0000 0000 | 490f 45cb | 83f8 044c | 8bd9 48b9 
+  0x000001c7802185b4: 7802 0000 | 0000 0000 | 490f 45cb | 83f8 054c | 8bd9 48b9 | 8802 0000 | 0000 0000 | 490f 45cb 
+  0x000001c7802185d4: 83f8 064c | 8bd9 48b9 | 9802 0000 | 0000 0000 | 490f 45cb | 83f8 074c | 8bd9 48b9 | a802 0000 
+  0x000001c7802185f4: 0000 0000 | 490f 45cb | 4c8b 1c0b | 49ba 0100 | 0000 0000 | 0000 4d03 | da4c 891c | 0b83 f8ff 
+  0x000001c780218614: 0f84 b604 | 0000 83f8 | 000f 8456 | 0400 0083 | f801 0f84 | f503 0000 | 83f8 020f | 848c 0300 
+  0x000001c780218634: 0083 f803 | 0f84 e302 | 0000 83f8 | 040f 843a | 0200 0083 | f805 0f84 | a901 0000 | 83f8 060f 
+  0x000001c780218654: 842d 0100 | 0083 f807 | 0f85 f705 | 0000 443b | 4e0c 0f83 | a207 0000 | 4963 d98b 
+
+  0x000001c780218670: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218670: 5c9e 1048 | b8c8 c87a | dfc7 0100 | 0048 8380 | 0805 0000 | 0141 ffc1 
+
+  0x000001c780218688: ;   {metadata(method data for {method} {0x000001c7df40b328} 'intBitsToFloat' '(I)F' in 'com/badlogic/gdx/utils/NumberUtils')}
+  0x000001c780218688: 48b8 b0d2 | 7adf c701 | 0000 8b88 | cc00 0000 | 83c1 0289 | 88cc 0000 | 0081 e1fe | ff1f 0083 
+  0x000001c7802186a8: f900 0f84 | 6c07 0000 
+
+  0x000001c7802186b0: ;   {metadata(method data for {method} {0x000001c7df40b328} 'intBitsToFloat' '(I)F' in 'com/badlogic/gdx/utils/NumberUtils')}
+  0x000001c7802186b0: 48b8 b0d2 | 7adf c701 | 0000 4883 | 8010 0100 | 0001 498b | c1ff c044 | 3b4e 0c0f | 836c 0700 
+  0x000001c7802186d0: 004d 63c9 | 428b 4c8e 
+
+  0x000001c7802186d8: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c7802186d8: 1049 b9c8 | c87a dfc7 | 0100 0049 | 8381 1805 | 0000 0189 | 9c24 a400 | 0000 c5fa | 1084 24a4 
+  0x000001c7802186f8: ;   {metadata(method data for {method} {0x000001c7df40b328} 'intBitsToFloat' '(I)F' in 'com/badlogic/gdx/utils/NumberUtils')}
+  0x000001c7802186f8: 0000 0048 | bbb0 d27a | dfc7 0100 | 0044 8b8b | cc00 0000 | 4183 c102 | 4489 8bcc | 0000 0041 
+  0x000001c780218718: 81e1 feff | 1f00 4183 | f900 0f84 | 2307 0000 
+
+  0x000001c780218728: ;   {metadata(method data for {method} {0x000001c7df40b328} 'intBitsToFloat' '(I)F' in 'com/badlogic/gdx/utils/NumberUtils')}
+  0x000001c780218728: 48bb b0d2 | 7adf c701 | 0000 4883 | 8310 0100 | 0001 898c | 24b0 0000 | 00c5 fa10 | 8c24 b000 
+  0x000001c780218748: 0000 498b | d089 4424 | 780f 1f40 | 0048 b800 | a55f ebc7 
+
+  0x000001c78021875c: ;   {virtual_call}
+  0x000001c78021875c: 0100 00e8 
+
+  0x000001c780218760: ; ImmutableOopMap {[104]=Oop [128]=Oop [112]=Oop }
+                      ;*invokeinterface scrolled {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@351 (line 79)
+  0x000001c780218760: 4a2d 4207 
+
+  0x000001c780218764: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218764: 49b8 c8c8 | 7adf c701 | 0000 41ff | 8060 0500 | 008b 4424 | 7848 8bb4 | 2480 0000 | 00e9 6e03 
+  0x000001c780218784: 0000 443b | 4e0c 0f83 | dc06 0000 | 4d63 c146 | 8b44 8610 | 41ff c149 | 8bf9 ffc7 | 443b 4e0c 
+  0x000001c7802187a4: 0f83 d006 | 0000 4d63 | c946 8b4c | 8e10 488b | 5424 7089 | bc24 8800 | 0000 0f1f | 8000 0000 
+  0x000001c7802187c4: 0048 b8a8 | 5809 9fc7 
+
+  0x000001c7802187cc: ;   {virtual_call}
+  0x000001c7802187cc: 0100 00e8 
+
+  0x000001c7802187d0: ; ImmutableOopMap {[104]=Oop [112]=Oop [128]=Oop }
+                      ;*invokeinterface mouseMoved {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@323 (line 76)
+  0x000001c7802187d0: ec14 0a00 
+
+  0x000001c7802187d4: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c7802187d4: 49b8 c8c8 | 7adf c701 | 0000 41ff | 80f0 0400 | 008b 8424 | 8800 0000 | 488b b424 | 8000 0000 
+  0x000001c7802187f4: e9fb 0200 | 0044 3b4e | 0c0f 8385 | 0600 004d | 63c1 468b | 4486 1041 | ffc1 443b | 4e0c 0f83 
+  0x000001c780218814: 7e06 0000 | 4963 f98b | 7cbe 1041 | ffc1 498b | d9ff c344 | 3b4e 0c0f | 8373 0600 | 004d 63c9 
+  0x000001c780218834: 428b 548e | 104c 8bcf | 488b fa48 | 8b54 2470 | 899c 248c | 0000 0066 | 9048 b800 | e859 e3c7 
+  0x000001c780218854: ;   {virtual_call}
+  0x000001c780218854: 0100 00e8 
+
+  0x000001c780218858: ; ImmutableOopMap {[104]=Oop [112]=Oop [128]=Oop }
+                      ;*invokeinterface touchDragged {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@301 (line 73)
+  0x000001c780218858: 53db 3607 
+
+  0x000001c78021885c: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c78021885c: 49b8 c8c8 | 7adf c701 | 0000 41ff | 80a0 0400 | 008b 8424 | 8c00 0000 | 488b b424 | 8000 0000 
+  0x000001c78021887c: e973 0200 | 0044 3b4e | 0c0f 8327 | 0600 004d | 63c1 468b | 4486 1041 | ffc1 443b | 4e0c 0f83 
+  0x000001c78021889c: 2006 0000 | 4963 f98b | 7cbe 1041 | ffc1 443b | 4e0c 0f83 | 1a06 0000 | 4963 d18b | 5496 1041 
+  0x000001c7802188bc: ffc1 498b | d9ff c344 | 3b4e 0c0f | 830f 0600 | 004d 63c9 | 428b 448e | 104c 8bcf | 488b fa48 
+  0x000001c7802188dc: 8bf0 488b | 5424 7089 | 9c24 9000 | 0000 6666 | 9048 b830 | e559 e3c7 
+
+  0x000001c7802188f4: ;   {virtual_call}
+  0x000001c7802188f4: 0100 00e8 
+
+  0x000001c7802188f8: ; ImmutableOopMap {[104]=Oop [112]=Oop [128]=Oop }
+                      ;*invokeinterface touchUp {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@273 (line 70)
+  0x000001c7802188f8: b64c 3707 
+
+  0x000001c7802188fc: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c7802188fc: 49b8 c8c8 | 7adf c701 | 0000 41ff | 8050 0400 | 008b 8424 | 9000 0000 | 488b b424 | 8000 0000 
+  0x000001c78021891c: e9d3 0100 | 0044 3b4e | 0c0f 83bf | 0500 004d | 63c1 468b | 4486 1041 | ffc1 443b | 4e0c 0f83 
+  0x000001c78021893c: b805 0000 | 4963 f98b | 7cbe 1041 | ffc1 443b | 4e0c 0f83 | b205 0000 | 4963 d18b | 5496 1041 
+  0x000001c78021895c: ffc1 498b | d9ff c344 | 3b4e 0c0f | 83a7 0500 | 004d 63c9 | 428b 448e | 104c 8bcf | 488b fa48 
+  0x000001c78021897c: 8bf0 488b | 5424 7089 | 9c24 9400 | 0000 6666 | 9048 b810 | e759 e3c7 
+
+  0x000001c780218994: ;   {virtual_call}
+  0x000001c780218994: 0100 00e8 
+
+  0x000001c780218998: ; ImmutableOopMap {[104]=Oop [112]=Oop [128]=Oop }
+                      ;*invokeinterface touchDown {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@239 (line 67)
+  0x000001c780218998: 164c 3707 
+
+  0x000001c78021899c: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c78021899c: 49b8 c8c8 | 7adf c701 | 0000 41ff | 8000 0400 | 008b 8424 | 9400 0000 | 488b b424 | 8000 0000 
+  0x000001c7802189bc: e933 0100 | 0049 8bf9 | ffc7 443b | 4e0c 0f83 | 5205 0000 | 4d63 c946 | 8b44 8e10 | 4181 e0ff 
+  0x000001c7802189dc: ff00 0048 | 8b54 2470 | 89bc 2498 | 0000 0066 | 9048 b8d0 | f973 ebc7 
+
+  0x000001c7802189f4: ;   {virtual_call}
+  0x000001c7802189f4: 0100 00e8 
+
+  0x000001c7802189f8: ; ImmutableOopMap {[104]=Oop [112]=Oop [128]=Oop }
+                      ;*invokeinterface keyTyped {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@205 (line 64)
+  0x000001c7802189f8: 2c93 3607 
+
+  0x000001c7802189fc: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c7802189fc: 49b8 c8c8 | 7adf c701 | 0000 41ff | 80b0 0300 | 008b 8424 | 9800 0000 | 488b b424 | 8000 0000 
+  0x000001c780218a1c: e9d3 0000 | 0049 8bf9 | ffc7 443b | 4e0c 0f83 | 0005 0000 | 4d63 c946 | 8b44 8e10 | 488b 5424 
+  0x000001c780218a3c: 7089 bc24 | 9c00 0000 | 9048 b870 | f973 ebc7 
+
+  0x000001c780218a4c: ;   {virtual_call}
+  0x000001c780218a4c: 0100 00e8 
+
+  0x000001c780218a50: ; ImmutableOopMap {[104]=Oop [112]=Oop [128]=Oop }
+                      ;*invokeinterface keyUp {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@188 (line 61)
+  0x000001c780218a50: d492 3607 
+
+  0x000001c780218a54: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218a54: 49b8 c8c8 | 7adf c701 | 0000 41ff | 8060 0300 | 008b 8424 | 9c00 0000 | 488b b424 | 8000 0000 
+  0x000001c780218a74: e97b 0000 | 0049 8bf9 | ffc7 443b | 4e0c 0f83 | b604 0000 | 4d63 c946 | 8b44 8e10 | 488b 5424 
+  0x000001c780218a94: 7089 bc24 | a000 0000 | 9048 b8b0 | ef59 e3c7 
+
+  0x000001c780218aa4: ;   {virtual_call}
+  0x000001c780218aa4: 0100 00e8 
+
+  0x000001c780218aa8: ; ImmutableOopMap {[104]=Oop [112]=Oop [128]=Oop }
+                      ;*invokeinterface keyDown {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@172 (line 58)
+  0x000001c780218aa8: 7c92 3607 
+
+  0x000001c780218aac: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218aac: 48b8 c8c8 | 7adf c701 | 0000 ff80 | 1003 0000 | 8b84 24a0 | 0000 0048 | 8bb4 2480 | 0000 00e9 
+  0x000001c780218acc: 2400 0000 | 443b 4e0c | 0f83 7204 | 0000 4963 | c18b 4486 | 1041 03c1 
+
+  0x000001c780218ae4: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218ae4: 48ba c8c8 | 7adf c701 | 0000 ff82 | c002 0000 
+
+  0x000001c780218af4: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218af4: 48ba c8c8 | 7adf c701 | 0000 8bba | d000 0000 | 83c7 0289 | bad0 0000 | 0081 e7fe | 3f00 0083 
+  0x000001c780218b14: ff00 0f84 | 3e04 0000 | 4d8b 9748 
+
+  0x000001c780218b20: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.InputEventQueue::drain@368 (line 84)
+                      ;   {poll}
+  0x000001c780218b20: 0300 0041 
+
+  0x000001c780218b24: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218b24: 8502 48ba | c8c8 7adf | c701 0000 | ff82 8805 | 0000 488b | d88b 7c24 | 7c4c 8b44 | 2470 488b 
+  0x000001c780218b44: 5424 68e9 | 54f9 ffff | 8b42 1848 | c1e0 0348 | 3b00 488b 
+
+  0x000001c780218b58: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218b58: d048 bec8 | c87a dfc7 
+
+  0x000001c780218b60: ;   {metadata('com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218b60: 0100 0049 | ba78 1002 | 9fc7 0100 | 004c 8996 | b005 0000 | 4883 86b8 | 0500 0001 
+
+  0x000001c780218b7c: ;   {metadata(method data for {method} {0x000001c7df564608} 'clear' '()V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218b7c: 48ba 2013 | 79df c701 | 0000 8bb2 | cc00 0000 | 83c6 0289 | b2cc 0000 | 0081 e6fe | ff1f 0083 
+  0x000001c780218b9c: fe00 0f84 | dc03 0000 | c740 0c00 | 0000 0048 | 81c4 d000 
+
+  0x000001c780218bb0: ;   {poll_return}
+  0x000001c780218bb0: 0000 5d49 | 3ba7 4003 | 0000 0f87 | e103 0000 | c38b 420c | 48c1 e003 
+
+  0x000001c780218bc8: ; implicit exception: dispatches to 0x000001c780218fb7
+  0x000001c780218bc8: 483b 0048 
+
+  0x000001c780218bcc: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218bcc: 8bf0 48bf | c8c8 7adf | c701 0000 
+
+  0x000001c780218bd8: ;   {metadata('com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218bd8: 49ba 7810 | 029f c701 | 0000 4c89 | 9740 0100 | 0048 8387 | 4801 0000 
+
+  0x000001c780218bf0: ;   {metadata(method data for {method} {0x000001c7df564608} 'clear' '()V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218bf0: 0148 be20 | 1379 dfc7 | 0100 008b | becc 0000 | 0083 c702 | 89be cc00 | 0000 81e7 | feff 1f00 
+  0x000001c780218c10: 83ff 000f | 84a3 0300 | 00c7 400c | 0000 0000 | 488d 8424 | b800 0000 | 488b 1048 | 85d2 0f84 
+  0x000001c780218c30: 0f00 0000 | 488b 7008 | f048 0fb1 | 160f 859a | 0300 0048 | 81c4 d000 
+
+  0x000001c780218c48: ;   {poll_return}
+  0x000001c780218c48: 0000 5d49 | 3ba7 4003 | 0000 0f87 | 9b03 0000 | c30f 1f80 | 0000 0000 
+
+  0x000001c780218c60: ;   {no_reloc}
+  0x000001c780218c60: e9b3 0300 | 0000 0000 | 0000 498b | 8708 0100 | 0048 8d78 | 2849 3bbf | 1801 0000 | 0f87 a003 
+  0x000001c780218c80: 0000 4989 | bf08 0100 | 0048 c700 | 0100 0000 | 488b ca49 | ba00 0000 | 9ec7 0100 | 0049 2bca 
+  0x000001c780218ca0: 8948 0848 | 33c9 8948 | 0c48 33c9 | 4889 4810 | 4889 4818 | 4889 4820 
+
+  0x000001c780218cb8: ;   {metadata(method data for {method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218cb8: 488b d048 | bec8 c87a | dfc7 0100 | 0048 8386 | 7805 0000 | 0148 8bd0 | 4889 8424 | a800 0000 
+  0x000001c780218cd8: 0f1f 8000 
+
+  0x000001c780218cdc: ;   {optimized virtual_call}
+  0x000001c780218cdc: 0000 00e8 
+
+  0x000001c780218ce0: ; ImmutableOopMap {[168]=Oop }
+                      ;*invokespecial <init> {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@364 (line 82)
+  0x000001c780218ce0: 9c40 3607 | 488b 8424 | a800 0000 | e973 0300 | 0049 8b87 | d003 0000 | 4d33 d24d | 8997 d003 
+  0x000001c780218d00: 0000 4d33 | d24d 8997 | d803 0000 | 488b f048 | 8d84 24b8 | 0000 0048 | 8b38 4885 | ff0f 840f 
+  0x000001c780218d20: 0000 0048 | 8b58 08f0 | 480f b13b | 0f85 fd02 | 0000 488b | c6e9 2a03 
+
+  0x000001c780218d38: ;   {metadata({method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218d38: 0000 49ba | d0a3 66df | c701 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001c780218d50: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218d50: ffe8 2a0f 
+
+  0x000001c780218d54: ; ImmutableOopMap {rdx=Oop [104]=Oop r8=Oop [112]=Oop }
+                      ;*synchronization entry
+                      ; - com.badlogic.gdx.InputEventQueue::drain@-1 (line 41)
+  0x000001c780218d54: 4107 e96b | f5ff ff48 | 8954 2408 | 4c89 0c24 
+
+  0x000001c780218d64: ;   {runtime_call monitorenter Runtime1 stub}
+  0x000001c780218d64: e817 eb40 
+
+  0x000001c780218d68: ; ImmutableOopMap {rdx=Oop [104]=Oop r8=Oop [112]=Oop [192]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@3 (line 41)
+  0x000001c780218d68: 07e9 8bf5 
+
+  0x000001c780218d6c: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218d6c: ffff e82d 
+
+  0x000001c780218d70: ; ImmutableOopMap {rdx=Oop [104]=Oop [112]=Oop rsi=Oop r9=Oop [192]=Oop }
+                      ;*invokevirtual addAll {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@26 (line 46)
+                      ;   {metadata({method} {0x000001c7df562bc0} 'addAll' '(Lcom/badlogic/gdx/utils/IntArray;)V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218d70: b840 0749 | bab8 2b56 | dfc7 0100 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x000001c780218d88: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218d88: ffff e8f1 
+
+  0x000001c780218d8c: ; ImmutableOopMap {rdx=Oop [104]=Oop [112]=Oop rsi=Oop r9=Oop [192]=Oop }
+                      ;*synchronization entry
+                      ; - com.badlogic.gdx.utils.IntArray::addAll@-1 (line 109)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@26 (line 46)
+  0x000001c780218d8c: 0e41 07e9 | fff5 ffff 
+
+  0x000001c780218d94: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218d94: e807 b840 
+
+  0x000001c780218d98: ; ImmutableOopMap {rdx=Oop [104]=Oop [112]=Oop rsi=Oop r9=Oop [192]=Oop }
+                      ;*getfield items {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.IntArray::addAll@2 (line 109)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@26 (line 46)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218d98: 07e8 02b8 
+
+  0x000001c780218d9c: ; ImmutableOopMap {[112]=Oop rdx=Oop [104]=Oop rax=Oop [192]=Oop }
+                      ;*invokevirtual clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@33 (line 47)
+                      ;   {metadata({method} {0x000001c7df564608} 'clear' '()V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218d9c: 4007 49ba | 0046 56df | c701 0000 | 4c89 5424 | 0848 c704 | 24ff ffff 
+
+  0x000001c780218db4: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218db4: ffe8 c60e 
+
+  0x000001c780218db8: ; ImmutableOopMap {[112]=Oop rdx=Oop [104]=Oop rax=Oop [192]=Oop }
+                      ;*synchronization entry
+                      ; - com.badlogic.gdx.utils.IntArray::clear@-1 (line 300)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@33 (line 47)
+  0x000001c780218db8: 4107 e97a | f6ff ff48 | 8d84 24b8 | 0000 0048 
+
+  0x000001c780218dc8: ;   {runtime_call monitorexit Runtime1 stub}
+  0x000001c780218dc8: 8904 24e8 | b0f0 4007 | e98e f6ff 
+
+  0x000001c780218dd4: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218dd4: ffe8 c6b7 
+
+  0x000001c780218dd8: ; ImmutableOopMap {[112]=Oop rdx=Oop [104]=Oop rcx=Oop }
+                      ;*getfield items {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.InputEventQueue::drain@50 (line 49)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218dd8: 4007 e8c1 
+
+  0x000001c780218ddc: ; ImmutableOopMap {rdx=Oop [104]=Oop rsi=Oop [128]=Oop r8=Oop [112]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@76 (line 51)
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218ddc: b740 07e8 
+
+  0x000001c780218de0: ; ImmutableOopMap {rdx=Oop [104]=Oop rsi=Oop [128]=Oop r8=Oop [112]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@76 (line 51)
+  0x000001c780218de0: bcb7 4007 | 4889 1c24 | 4889 7424 
+
+  0x000001c780218dec: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218dec: 08e8 aeae 
+
+  0x000001c780218df0: ; ImmutableOopMap {rdx=Oop [104]=Oop rsi=Oop [128]=Oop r8=Oop [112]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@76 (line 51)
+  0x000001c780218df0: 4007 4889 | 1c24 4889 
+
+  0x000001c780218df8: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218df8: 7424 08e8 
+
+  0x000001c780218dfc: ; ImmutableOopMap {rdx=Oop [104]=Oop rsi=Oop [128]=Oop r8=Oop [112]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@85 (line 52)
+  0x000001c780218dfc: a0ae 4007 | 4889 1c24 | 4889 7424 
+
+  0x000001c780218e08: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218e08: 08e8 92ae 
+
+  0x000001c780218e0c: ; ImmutableOopMap {rdx=Oop [104]=Oop rsi=Oop [128]=Oop r8=Oop [112]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@95 (line 52)
+  0x000001c780218e0c: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218e14: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218e14: 7424 08e8 
+
+  0x000001c780218e18: ; ImmutableOopMap {rsi=Oop [128]=Oop r8=Oop [112]=Oop [104]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@338 (line 79)
+  0x000001c780218e18: 84ae 4007 
+
+  0x000001c780218e1c: ;   {metadata({method} {0x000001c7df40b328} 'intBitsToFloat' '(I)F' in 'com/badlogic/gdx/utils/NumberUtils')}
+  0x000001c780218e1c: 49ba 20b3 | 40df c701 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001c780218e30: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218e30: ffff ffe8 
+
+  0x000001c780218e34: ; ImmutableOopMap {rsi=Oop [128]=Oop r8=Oop [112]=Oop [104]=Oop }
+                      ;*synchronization entry
+                      ; - com.badlogic.gdx.utils.NumberUtils::intBitsToFloat@-1 (line 45)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@339 (line 79)
+  0x000001c780218e34: 480e 4107 | e973 f8ff | ff4c 890c | 2448 8974 
+
+  0x000001c780218e44: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218e44: 2408 e855 
+
+  0x000001c780218e48: ; ImmutableOopMap {rsi=Oop [128]=Oop r8=Oop [112]=Oop [104]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@347 (line 79)
+                      ;   {metadata({method} {0x000001c7df40b328} 'intBitsToFloat' '(I)F' in 'com/badlogic/gdx/utils/NumberUtils')}
+  0x000001c780218e48: ae40 0749 | ba20 b340 | dfc7 0100 | 004c 8954 | 2408 48c7 | 0424 ffff 
+
+  0x000001c780218e60: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218e60: ffff e819 
+
+  0x000001c780218e64: ; ImmutableOopMap {rsi=Oop [128]=Oop r8=Oop [112]=Oop [104]=Oop }
+                      ;*synchronization entry
+                      ; - com.badlogic.gdx.utils.NumberUtils::intBitsToFloat@-1 (line 45)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@348 (line 79)
+  0x000001c780218e64: 0e41 07e9 | bcf8 ffff | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218e74: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218e74: 08e8 26ae 
+
+  0x000001c780218e78: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@316 (line 76)
+  0x000001c780218e78: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218e80: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218e80: 7424 08e8 
+
+  0x000001c780218e84: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@322 (line 76)
+  0x000001c780218e84: 18ae 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218e90: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218e90: 08e8 0aae 
+
+  0x000001c780218e94: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@288 (line 73)
+  0x000001c780218e94: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218e9c: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218e9c: 7424 08e8 
+
+  0x000001c780218ea0: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@294 (line 73)
+  0x000001c780218ea0: fcad 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218eac: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218eac: 08e8 eead 
+
+  0x000001c780218eb0: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@300 (line 73)
+  0x000001c780218eb0: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218eb8: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218eb8: 7424 08e8 
+
+  0x000001c780218ebc: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@254 (line 70)
+  0x000001c780218ebc: e0ad 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218ec8: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218ec8: 08e8 d2ad 
+
+  0x000001c780218ecc: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@260 (line 70)
+  0x000001c780218ecc: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218ed4: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218ed4: 7424 08e8 
+
+  0x000001c780218ed8: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@266 (line 70)
+  0x000001c780218ed8: c4ad 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218ee4: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218ee4: 08e8 b6ad 
+
+  0x000001c780218ee8: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@272 (line 70)
+  0x000001c780218ee8: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218ef0: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218ef0: 7424 08e8 
+
+  0x000001c780218ef4: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@220 (line 67)
+  0x000001c780218ef4: a8ad 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218f00: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218f00: 08e8 9aad 
+
+  0x000001c780218f04: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@226 (line 67)
+  0x000001c780218f04: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218f0c: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218f0c: 7424 08e8 
+
+  0x000001c780218f10: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@232 (line 67)
+  0x000001c780218f10: 8cad 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218f1c: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218f1c: 08e8 7ead 
+
+  0x000001c780218f20: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@238 (line 67)
+  0x000001c780218f20: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218f28: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218f28: 7424 08e8 
+
+  0x000001c780218f2c: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@203 (line 64)
+  0x000001c780218f2c: 70ad 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218f38: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218f38: 08e8 62ad 
+
+  0x000001c780218f3c: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@187 (line 61)
+  0x000001c780218f3c: 4007 4c89 | 0c24 4889 
+
+  0x000001c780218f44: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218f44: 7424 08e8 
+
+  0x000001c780218f48: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@171 (line 58)
+  0x000001c780218f48: 54ad 4007 | 4c89 0c24 | 4889 7424 
+
+  0x000001c780218f54: ;   {runtime_call throw_range_check_failed Runtime1 stub}
+  0x000001c780218f54: 08e8 46ad 
+
+  0x000001c780218f58: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*iaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@159 (line 55)
+                      ;   {metadata({method} {0x000001c7df66a3d8} 'drain' '(Lcom/badlogic/gdx/InputProcessor;)V' in 'com/badlogic/gdx/InputEventQueue')}
+  0x000001c780218f58: 4007 49ba | d0a3 66df | c701 0000 | 4c89 5424 | 0848 c704 | 2470 0100 
+
+  0x000001c780218f70: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218f70: 00e8 0a0d 
+
+  0x000001c780218f74: ; ImmutableOopMap {[104]=Oop [112]=Oop rsi=Oop [128]=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.InputEventQueue::drain@368 (line 84)
+  0x000001c780218f74: 4107 e9a1 
+
+  0x000001c780218f78: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218f78: fbff ffe8 
+
+  0x000001c780218f7c: ; ImmutableOopMap {rax=Oop }
+                      ;*invokevirtual clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@375 (line 85)
+  0x000001c780218f7c: 20b6 4007 
+
+  0x000001c780218f80: ;   {metadata({method} {0x000001c7df564608} 'clear' '()V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218f80: 49ba 0046 | 56df c701 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001c780218f94: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218f94: ffff ffe8 
+
+  0x000001c780218f98: ; ImmutableOopMap {rax=Oop }
+                      ;*synchronization entry
+                      ; - com.badlogic.gdx.utils.IntArray::clear@-1 (line 300)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@375 (line 85)
+  0x000001c780218f98: e40c 4107 | e903 fcff 
+
+  0x000001c780218fa0: ;   {internal_word}
+  0x000001c780218fa0: ff49 bab3 | 8b21 80c7 | 0100 004d | 8997 5803 
+
+  0x000001c780218fb0: ;   {runtime_call SafepointBlob}
+  0x000001c780218fb0: 0000 e949 
+
+  0x000001c780218fb4: ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x000001c780218fb4: a436 07e8 
+
+  0x000001c780218fb8: ; ImmutableOopMap {rdx=Oop [104]=Oop rax=Oop [192]=Oop }
+                      ;*invokevirtual clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@12 (line 43)
+  0x000001c780218fb8: e4b5 4007 
+
+  0x000001c780218fbc: ;   {metadata({method} {0x000001c7df564608} 'clear' '()V' in 'com/badlogic/gdx/utils/IntArray')}
+  0x000001c780218fbc: 49ba 0046 | 56df c701 | 0000 4c89 | 5424 0848 | c704 24ff 
+
+  0x000001c780218fd0: ;   {runtime_call counter_overflow Runtime1 stub}
+  0x000001c780218fd0: ffff ffe8 
+
+  0x000001c780218fd4: ; ImmutableOopMap {rdx=Oop [104]=Oop rax=Oop [192]=Oop }
+                      ;*synchronization entry
+                      ; - com.badlogic.gdx.utils.IntArray::clear@-1 (line 300)
+                      ; - com.badlogic.gdx.InputEventQueue::drain@12 (line 43)
+  0x000001c780218fd4: a80c 4107 | e93c fcff | ff48 8d84 | 24b8 0000 | 0048 8904 
+
+  0x000001c780218fe8: ;   {runtime_call monitorexit Runtime1 stub}
+  0x000001c780218fe8: 24e8 92ee | 4007 e950 
+
+  0x000001c780218ff0: ;   {internal_word}
+  0x000001c780218ff0: fcff ff49 | ba4b 8c21 | 80c7 0100 | 004d 8997 | 5803 0000 
+
+  0x000001c780219004: ;   {runtime_call SafepointBlob}
+  0x000001c780219004: e9f7 a336 
+
+  0x000001c780219008: ;   {metadata(NULL)}
+  0x000001c780219008: 0748 ba00 | 0000 0000 | 0000 00b8 | 000f 050a 
+
+  0x000001c780219018: ;   {runtime_call load_klass_patching Runtime1 stub}
+  0x000001c780219018: e8e3 fb40 
+
+  0x000001c78021901c: ; ImmutableOopMap {}
+                      ;*new {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.InputEventQueue::drain@360 (line 82)
+  0x000001c78021901c: 07e9 3efc | ffff 488b 
+
+  0x000001c780219024: ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x000001c780219024: d2e8 56be 
+
+  0x000001c780219028: ; ImmutableOopMap {}
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.InputEventQueue::drain@360 (line 82)
+  0x000001c780219028: 4007 e989 | fcff ff48 | 8d84 24b8 | 0000 0048 
+
+  0x000001c780219038: ;   {runtime_call monitorexit Runtime1 stub}
+  0x000001c780219038: 8904 24e8 | 40ee 4007 | e9ed fcff | ff90 9049 | 8b87 d003 | 0000 49c7 | 87d0 0300 | 0000 0000 
+  0x000001c780219058: 0049 c787 | d803 0000 | 0000 0000 | 4881 c4d0 | 0000 005d 
+
+  0x000001c78021906c: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x000001c78021906c: e90f a040 | 07f4 f4f4 | f4f4 f4f4 | f4f4 f4f4 | f4f4 f4f4 
+[Stub Code]
+  0x000001c780219080: ;   {no_reloc}
+  0x000001c780219080: 0f1f 4400 
+
+  0x000001c780219084: ;   {static_stub}
+  0x000001c780219084: 0048 bbb8 | 2e56 dfc7 
+
+  0x000001c78021908c: ;   {runtime_call I2C/C2I adapters}
+  0x000001c78021908c: 0100 00e9 | 509d 3507 
+
+  0x000001c780219094: ;   {static_stub}
+  0x000001c780219094: 9048 bb00 | 0000 0000 
+
+  0x000001c78021909c: ;   {runtime_call}
+  0x000001c78021909c: 0000 00e9 | fbff ffff 
+
+  0x000001c7802190a4: ;   {static_stub}
+  0x000001c7802190a4: 9048 bb00 | 0000 0000 
+
+  0x000001c7802190ac: ;   {runtime_call}
+  0x000001c7802190ac: 0000 00e9 | fbff ffff 
+
+  0x000001c7802190b4: ;   {static_stub}
+  0x000001c7802190b4: 9048 bb00 | 0000 0000 
+
+  0x000001c7802190bc: ;   {runtime_call}
+  0x000001c7802190bc: 0000 00e9 | fbff ffff 
+
+  0x000001c7802190c4: ;   {static_stub}
+  0x000001c7802190c4: 9048 bb00 | 0000 0000 
+
+  0x000001c7802190cc: ;   {runtime_call}
+  0x000001c7802190cc: 0000 00e9 | fbff ffff 
+
+  0x000001c7802190d4: ;   {static_stub}
+  0x000001c7802190d4: 9048 bb00 | 0000 0000 
+
+  0x000001c7802190dc: ;   {runtime_call}
+  0x000001c7802190dc: 0000 00e9 | fbff ffff 
+
+  0x000001c7802190e4: ;   {static_stub}
+  0x000001c7802190e4: 9048 bb00 | 0000 0000 
+
+  0x000001c7802190ec: ;   {runtime_call}
+  0x000001c7802190ec: 0000 00e9 | fbff ffff 
+
+  0x000001c7802190f4: ;   {static_stub}
+  0x000001c7802190f4: 9048 bb00 | 0000 0000 
+
+  0x000001c7802190fc: ;   {runtime_call}
+  0x000001c7802190fc: 0000 00e9 | fbff ffff 
+
+  0x000001c780219104: ;   {static_stub}
+  0x000001c780219104: 9048 bb00 | 0000 0000 
+
+  0x000001c78021910c: ;   {runtime_call}
+  0x000001c78021910c: 0000 00e9 | fbff ffff 
+
+  0x000001c780219114: ;   {static_stub}
+  0x000001c780219114: 9048 bb00 | 0000 0000 
+
+  0x000001c78021911c: ;   {runtime_call}
+  0x000001c78021911c: 0000 00e9 | fbff ffff 
+[Exception Handler]
+  0x000001c780219124: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x000001c780219124: e857 d540 
+
+  0x000001c780219128: ;   {external_word}
+  0x000001c780219128: 0748 b900 | 31f4 81f8 | 7f00 0048 
+
+  0x000001c780219134: ;   {runtime_call}
+  0x000001c780219134: 83e4 f049 | ba50 4fc2 | 81f8 7f00 | 0041 ffd2 
+
+  0x000001c780219144: ;   {section_word}
+  0x000001c780219144: f449 ba45 | 9121 80c7 | 0100 0041 
+
+  0x000001c780219150: ;   {runtime_call DeoptimizationBlob}
+  0x000001c780219150: 52e9 4a95 | 3607 f4f4 
+[/MachCode]
+
+
+Compiled method (c2)  116910 1753   !   4       com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update (217 bytes)
+ total in heap  [0x000001c787bcfc10,0x000001c787bd1f98] = 9096
+ relocation     [0x000001c787bcfd68,0x000001c787bcfe48] = 224
+ constants      [0x000001c787bcfe60,0x000001c787bcfe80] = 32
+ main code      [0x000001c787bcfe80,0x000001c787bd13a0] = 5408
+ stub code      [0x000001c787bd13a0,0x000001c787bd13e8] = 72
+ oops           [0x000001c787bd13e8,0x000001c787bd13f0] = 8
+ metadata       [0x000001c787bd13f0,0x000001c787bd14d0] = 224
+ scopes data    [0x000001c787bd14d0,0x000001c787bd1a00] = 1328
+ scopes pcs     [0x000001c787bd1a00,0x000001c787bd1e30] = 1072
+ dependencies   [0x000001c787bd1e30,0x000001c787bd1e60] = 48
+ handler table  [0x000001c787bd1e60,0x000001c787bd1ed8] = 120
+ nul chk table  [0x000001c787bd1ed8,0x000001c787bd1f98] = 192
+
+
+[Constant Pool]
+             Address          hex4                    hex8      
+  0x000001c787bcfe60:   0x4e6e6b28      0xf4f4f4f44e6e6b28      
+  0x000001c787bcfe64:   0xf4f4f4f4                              
+  0x000001c787bcfe68:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x000001c787bcfe6c:   0xf4f4f4f4                              
+  0x000001c787bcfe70:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x000001c787bcfe74:   0xf4f4f4f4                              
+  0x000001c787bcfe78:   0xf4f4f4f4      0xf4f4f4f4f4f4f4f4      
+  0x000001c787bcfe7c:   0xf4f4f4f4                              
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000001c7df57e158} 'update' '()Z' in 'com/badlogic/gdx/backends/lwjgl3/Lwjgl3Window'
+  #           [sp+0x70]  (sp of caller)
+  0x000001c787bcfe80: ;   {no_reloc}
+  0x000001c787bcfe80: 448b 5208 | 49bb 0000 | 009e c701 | 0000 4d03 | d349 3bc2 
+
+  0x000001c787bcfe94: ;   {runtime_call ic_miss_stub}
+  0x000001c787bcfe94: 0f85 e6cb | 9aff 6690 | 0f1f 4000 
+[Verified Entry Point]
+  0x000001c787bcfea0: 8984 2400 | 90ff ff55 | 4883 ec60 | 4889 5424 | 380f b66a | 0c85 ed0f | 84c7 1000 | 0044 8b52 
+  0x000001c787bcfec0: 3044 8954 | 2440 4585 | d20f 84fd | 0e00 004b | 8d0c d448 | 8d5c 2450 | 488b 01a8 | 0275 2348 
+  0x000001c787bcfee0: 83c8 0148 | 8903 f048 | 0fb1 190f | 843d 0000 | 0048 2bc4 | 4825 07f0 | ffff 4889 | 03e9 2c00 
+  0x000001c787bcff00: 0000 4c8b | d848 33c0 | f04d 0fb1 | 7b3e 48c7 | 0303 0000 | 000f 8413 | 0000 004c | 3bf8 0f85 
+  0x000001c787bcff20: 0a00 0000 | 49ff 8386 | 0000 0048 | 33c0 0f85 | bc0e 0000 | 4c8b 5424 | 3841 8b5a | 3445 8b52 
+  0x000001c787bcff40: 3045 8b44 | dc14 478b | 4cd4 0c43 | 8b74 c40c | 478b 5cd4 | 1445 8b6c | dc0c 418b | e941 03ed 
+  0x000001c787bcff60: 3bee 0f8f | 2c10 0000 
+
+  0x000001c787bcff68: ; implicit exception: dispatches to 0x000001c787bd11f4
+  0x000001c787bcff68: 438b 7cdc | 0c45 85ed | 0f8c a40e | 0000 413b | f90f 829b | 0e00 0090 | 3bf5 0f82 | 920e 0000 
+  0x000001c787bcff88: 4585 c90f | 8c89 0e00 | 0048 894c | 2420 478b | 54dc 0843 | 8b54 c408 | 48be 0000 | 009e c701 
+  0x000001c787bcffa8: 0000 4903 | f248 b800 | 0000 9ec7 | 0100 0048 | 03c2 8b48 | 1448 63f9 | 488b 3c3e | 483b c70f 
+  0x000001c787bcffc8: 852b 0800 | 0045 85c9 | 7425 4f8d | 14dc 4b8d | 4cdc 104f | 8d14 c44b | 8d54 aa10 | 4d63 c1c5 
+  0x000001c787bcffe8: f877 49ba | 2047 5687 | c701 0000 | 41ff d241 | 896c dc0c | 4c8b 5424 | 3841 8b6a | 3045 8b54 
+  0x000001c787bd0008: ;   {metadata('com/badlogic/gdx/utils/Array')}
+  0x000001c787bd0008: ec08 4181 | fac8 5f00 | 010f 8541 | 0e00 004d | 8d2c ec45 | 8b75 1490 
+
+  0x000001c787bd0020: ; implicit exception: dispatches to 0x000001c787bd1244
+  0x000001c787bd0020: 478b 54f4 | 0c44 8954 | 2448 458b | 5d0c 4489 | 5c24 4445 | 8bda 41ff | c344 8b44 | 2444 6690 
+  0x000001c787bd0040: 453b c30f | 8387 0f00 | 0045 85c0 | 0f8e 0601 | 0000 41ba | 0100 0000 | 453b d0bb | 0100 0000 
+  0x000001c787bd0060: 458b d841 | 0f4f db4b | 8d34 f433 | ed3b 6c24 | 480f 83ee | 0c00 0066 | 0f1f 8400 | 0000 0000 
+  0x000001c787bd0080: 4180 7f38 | 000f 853a | 0b00 0044 | 8964 ae10 | ffc5 3beb | 7cd7 4c63 | 5424 444c | 635c 2448 
+  0x000001c787bd00a0: 4d3b d344 | 8b54 2444 | 440f 4f54 | 2448 418b | faff cf44 | 3bd7 41bb | 0000 0080 | 410f 4cfb 
+  0x000001c787bd00c0: 3bef 0f8d | 5d00 0000 | 8bdf 2bdd | 4533 db3b | fd41 0f4c | db81 fbd0 | 0700 0041 | bbd0 0700 
+  0x000001c787bd00e0: 0041 0f47 | db03 dd66 | 0f1f 8400 | 0000 0000 | 4180 7f38 | 000f 85cb | 0700 0044 | 8964 ae10 
+  0x000001c787bd0100: 4180 7f38 | 000f 8503 | 0800 0044 | 8964 ae14 | 83c5 023b | eb7c d94d | 8b97 4803 
+
+  0x000001c787bd011c: ; ImmutableOopMap {rsi=Oop r13=Oop r14=NarrowOop [32]=Oop [56]=Oop [64]=NarrowOop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.Arrays::fill@24 (line 3454)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@33 (line 370)
+                      ;   {poll}
+  0x000001c787bd011c: 0000 4185 | 023b ef7c | a33b 6c24 | 447d 2d90 | 3b6c 2448 | 0f83 2f0c | 0000 6666 | 0f1f 8400 
+  0x000001c787bd013c: 0000 0000 | 4180 7f38 | 000f 8512 | 0b00 0044 | 8964 ae10 | ffc5 3b6c | 2444 7cd4 | 4589 650c 
+  0x000001c787bd015c: 488d 4424 | 504c 8b5c | 2420 4881 | 3800 0000 | 000f 847c | 0000 004d | 8b13 41f6 | c202 746b 
+  0x000001c787bd017c: 4981 ba86 | 0000 0000 | 0000 0074 | 0949 ff8a | 8600 0000 | eb51 498b | 8296 0000 | 0049 0b82 
+  0x000001c787bd019c: 8e00 0000 | 750a 49c7 | 423e 0000 | 0000 eb43 | 4981 ba9e | 0000 0000 | 0000 0074 | 2548 33c0 
+  0x000001c787bd01bc: 49c7 423e | 0000 0000 | f083 0424 | 0049 81ba | 9e00 0000 | 0000 0000 | 750d f04d | 0fb1 7a3e 
+  0x000001c787bd01dc: 7505 83c8 | 01eb 0ca8 | 00eb 084c | 8b10 f04d | 0fb1 130f | 857b 0c00 | 004c 8b54 | 2438 418b 
+  0x000001c787bd01fc: 5a34 6690 
+
+  0x000001c787bd0200: ; implicit exception: dispatches to 0x000001c787bd1264
+  0x000001c787bd0200: 458b 4cdc 
+
+  0x000001c787bd0204: ;   {oop(a 'java/lang/Class'{0x00000006d3c500c0} = 'com/badlogic/gdx/utils/Collections')}
+  0x000001c787bd0204: 1849 bac0 | 00c5 d306 | 0000 0041 | 0fb6 6a70 | 85ed 0f85 | e80d 0000 | 0f1f 4000 
+
+  0x000001c787bd0220: ; implicit exception: dispatches to 0x000001c787bd1318
+  0x000001c787bd0220: 478b 54cc | 1447 0fb6 | 5cd4 1147 | 8b4c cc18 | 4585 db0f | 85a1 0500 | 0047 8964 | d40c 43c6 
+  0x000001c787bd0240: 44d4 1101 
+
+  0x000001c787bd0244: ; implicit exception: dispatches to 0x000001c787bd12f8
+  0x000001c787bd0244: 4788 64cc | 1143 0fb6 | 6cd4 1185 | ed0f 84c1 | 0d00 0047 | 8b44 d414 | 0f1f 4000 
+
+  0x000001c787bd0260: ; implicit exception: dispatches to 0x000001c787bd1274
+  0x000001c787bd0260: 478b 5cc4 | 0c47 8b4c | d40c 453b | cb0f 8db1 | 0000 004f | 8d1c d444 | 8954 2428 | 4c89 5c24 
+  0x000001c787bd0280: 2049 8bd3 
+
+  0x000001c787bd0284: ;   {optimized virtual_call}
+  0x000001c787bd0284: c5f8 77e8 
+
+  0x000001c787bd0288: ; ImmutableOopMap {[32]=Oop [40]=NarrowOop [56]=Oop }
+                      ;*invokeinterface next {reexecute=0 rethrow=0 return_oop=1}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@64 (line 372)
+  0x000001c787bd0288: f4ca 9aff | 4c8b c044 | 8b50 0848 | be00 0000 | 9ec7 0100 | 0049 03f2 | 4c8b 5620 
+
+  0x000001c787bd02a4: ;   {metadata('java/lang/Runnable')}
+  0x000001c787bd02a4: 49bb 60c8 | 019e c701 | 0000 4d3b | d30f 85ad | 0500 0049 | 8bd0 c5f8 | 7748 b8ff | ffff ffff 
+  0x000001c787bd02c4: ;   {virtual_call}
+  0x000001c787bd02c4: ffff ffe8 
+
+  0x000001c787bd02c8: ; ImmutableOopMap {[32]=Oop [40]=NarrowOop [56]=Oop }
+                      ;*invokeinterface run {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@74 (line 373)
+  0x000001c787bd02c8: b4cd 9aff | 4d8b 9748 
+
+  0x000001c787bd02d0: ; ImmutableOopMap {[32]=Oop [40]=NarrowOop [56]=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@79 (line 374)
+                      ;   {poll}
+  0x000001c787bd02d0: 0300 0041 | 8502 448b | 4c24 2843 | 0fb6 6ccc | 1185 ed0f | 844f 0e00 | 0047 8b5c | cc14 478b 
+  0x000001c787bd02f0: 54dc 0c47 | 8b44 cc0c | 453b c27d | 0a4c 8b5c | 2420 e975 | ffff ff4c | 8b54 2438 | 418b 5a34 
+  0x000001c787bd0310: 85db 7510 | baf6 ffff | ff66 6690 
+
+  0x000001c787bd031c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd031c: c5f8 77e8 
+
+  0x000001c787bd0320: ; ImmutableOopMap {[56]=Oop }
+                      ;*getfield size {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@86 (line 375)
+  0x000001c787bd0320: dc1f 9bff | 458b 54dc | 0c45 85d2 | 7f31 4c8b | 5424 3845 | 8b52 2466 | 0f1f 8400 | 0000 0000 
+  0x000001c787bd0340: ; implicit exception: dispatches to 0x000001c787bd12c8
+  0x000001c787bd0340: 430f b66c | d450 85ed | 0f84 8e0d | 0000 4c8b | 5424 3841 | 8b5a 3485 | db0f 8481 | 0a00 0045 
+  0x000001c787bd0360: 8b5c dc08 
+
+  0x000001c787bd0364: ;   {metadata('com/badlogic/gdx/utils/Array')}
+  0x000001c787bd0364: 4181 fbc8 | 5f00 010f | 8524 0b00 | 004d 8d2c | dc45 8b5d | 140f 1f80 | 0000 0000 
+
+  0x000001c787bd0380: ; implicit exception: dispatches to 0x000001c787bd1288
+  0x000001c787bd0380: 478b 54dc | 0c44 8954 | 2440 458b | 750c 41ff | c245 3bf2 | 0f83 920c | 0000 660f | 1f44 0000 
+  0x000001c787bd03a0: 4585 f60f | 8efc 0000 | 0041 b801 | 0000 0045 | 3bc6 bb01 | 0000 0041 | 0f4f de4b | 8d34 dc33 
+  0x000001c787bd03c0: ed3b 6c24 | 400f 83d9 | 0900 0041 | 807f 3800 | 0f85 3b08 | 0000 4489 | 64ae 10ff | c566 6690 
+  0x000001c787bd03e0: 3beb 7cdd | 4c63 5424 | 404d 63c6 | 4d3b c245 | 8bd6 440f | 4f54 2440 | 418b daff | cb44 3bd3 
+  0x000001c787bd0400: 41ba 0000 | 0080 410f | 4cda 3beb | 0f8d 6300 | 0000 8bfb | 2bfd 4533 | c03b dd41 | 0f4c f881 
+  0x000001c787bd0420: ffd0 0700 | 0041 b8d0 | 0700 0041 | 0f47 f803 | fd66 6666 | 0f1f 8400 | 0000 0000 | 6666 6690 
+  0x000001c787bd0440: 4180 7f38 | 000f 8566 | 0500 0044 | 8964 ae10 | 4180 7f38 | 000f 85fe | 0400 0044 | 8964 ae14 
+  0x000001c787bd0460: 83c5 023b | ef7c d94d | 8b97 4803 
+
+  0x000001c787bd046c: ; ImmutableOopMap {r11=NarrowOop rsi=Oop r13=Oop [56]=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.Arrays::fill@24 (line 3454)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@112 (line 376)
+                      ;   {poll}
+  0x000001c787bd046c: 0000 4185 | 023b eb7c | 9d41 3bee | 7d2b 6690 | 0f1f 4000 | 3b6c 2440 | 0f83 1a09 | 0000 4180 
+  0x000001c787bd048c: 7f38 000f | 8516 0800 | 0044 8964 | ae10 ffc5 | 0f1f 4000 | 413b ee7c | d745 8965 | 0c4c 8b54 
+  0x000001c787bd04ac: 2438 450f | b65a 0d45 | 85db 7544 | 418b 6a28 | 0f1f 4000 
+
+  0x000001c787bd04c0: ; implicit exception: dispatches to 0x000001c787bd12d8
+  0x000001c787bd04c0: 458b 5cec 
+
+  0x000001c787bd04c4: ;   {metadata('com/badlogic/gdx/backends/lwjgl3/DefaultLwjgl3Input')}
+  0x000001c787bd04c4: 0841 81fb | 00e0 0201 | 0f85 920a | 0000 4d8d | 14ec 458b | 5a3c 418b | 6a38 6690 | 4585 db0f 
+  0x000001c787bd04e4: 846e 0a00 | 004b 8d14 | dc4c 8bc5 | 49c1 e003 
+
+  0x000001c787bd04f4: ;   {optimized virtual_call}
+  0x000001c787bd04f4: c5f8 77e8 
+
+  0x000001c787bd04f8: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokevirtual drain {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::update@8 (line 189)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@126 (line 378)
+  0x000001c787bd04f8: 847d 64f8 | 488d 5c24 | 504c 8b44 | 2438 498b | 00a8 0275 | 2348 83c8 | 0148 8903 | f049 0fb1 
+  0x000001c787bd0518: 180f 843d | 0000 0048 | 2bc4 4825 | 07f0 ffff | 4889 03e9 | 2c00 0000 | 4c8b d048 | 33c0 f04d 
+  0x000001c787bd0538: 0fb1 7a3e | 48c7 0303 | 0000 000f | 8413 0000 | 004c 3bf8 | 0f85 0a00 | 0000 49ff | 8286 0000 
+  0x000001c787bd0558: 0048 33c0 | 0f1f 4000 | 0f85 4209 | 0000 4c8b | 5424 3845 | 0fb6 5a0f | 4585 db74 | 1741 0fb6 
+  0x000001c787bd0578: 6a0d 85ed | 740e ba45 | ffff ff90 
+
+  0x000001c787bd0584: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0584: c5f8 77e8 
+
+  0x000001c787bd0588: ; ImmutableOopMap {[56]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@147 (line 381)
+  0x000001c787bd0588: 741d 9bff | 4588 620f | 488d 4424 | 504c 8b5c | 2438 4881 | 3800 0000 | 000f 847c | 0000 004d 
+  0x000001c787bd05a8: 8b13 41f6 | c202 746b | 4981 ba86 | 0000 0000 | 0000 0074 | 0949 ff8a | 8600 0000 | eb51 498b 
+  0x000001c787bd05c8: 8296 0000 | 0049 0b82 | 8e00 0000 | 750a 49c7 | 423e 0000 | 0000 eb43 | 4981 ba9e | 0000 0000 
+  0x000001c787bd05e8: 0000 0074 | 2548 33c0 | 49c7 423e | 0000 0000 | f083 0424 | 0049 81ba | 9e00 0000 | 0000 0000 
+  0x000001c787bd0608: 750d f04d | 0fb1 7a3e | 7505 83c8 | 01eb 0ca8 | 00eb 084c | 8b10 f04d | 0fb1 130f | 859c 0800 
+  0x000001c787bd0628: 004c 8b54 | 2438 418b | 7a24 498b | 5cfc 1066 | 0f1f 8400 | 0000 0000 | c5f8 7749 | bac0 a1ce 
+  0x000001c787bd0648: 81f8 7f00 | 0041 ffd2 | 4883 fbff | 0f84 fa09 | 0000 410f | b66c fc51 | 85ed 0f85 | 1c0a 0000 
+  0x000001c787bd0668: 4c8b d04d | 2b54 fc20 | 458b 5cfc | 3866 6666 | 0f1f 8400 | 0000 0000 | 4981 fa00 | ca9a 3b0f 
+  0x000001c787bd0688: 8d1f 0200 | 0041 ffc3 | 4589 5cfc | 3849 8944 | fc10 4c8b | 5424 3841 | 8b6a 184d | 8b54 fc18 
+  0x000001c787bd06a8: 482b c349 | 83c2 014d | 8954 fc18 | c4e1 f22a 
+
+  0x000001c787bd06b8: ;   {section_word}
+  0x000001c787bd06b8: c8c5 f25e | 059f f7ff | ffc4 c17a | 1144 fc34 
+
+  0x000001c787bd06c8: ; implicit exception: dispatches to 0x000001c787bd12a8
+  0x000001c787bd06c8: 458b 5cec 
+
+  0x000001c787bd06cc: ;   {metadata('com/angrybirds/AngryBirdsGame')}
+  0x000001c787bd06cc: 0841 81fb | 305b 0001 | 0f85 1b08 | 0000 4d8d | 14ec 458b | 420c 4585 | c00f 84b1 
+
+  0x000001c787bd06e8: ;   {oop(a 'java/lang/Class'{0x00000006d3c1c6e0} = 'com/badlogic/gdx/Gdx')}
+  0x000001c787bd06e8: 0900 0049 | bae0 c6c1 | d306 0000 | 0041 8b6a | 740f 1f80 | 0000 0000 
+
+  0x000001c787bd0700: ; implicit exception: dispatches to 0x000001c787bd12b8
+  0x000001c787bd0700: 458b 5cec 
+
+  0x000001c787bd0704: ;   {metadata('com/badlogic/gdx/backends/lwjgl3/Lwjgl3Graphics')}
+  0x000001c787bd0704: 0841 81fb | 400b 0301 | 0f85 f207 | 0000 498b | d048 c1e2 | 034d 8d14 | ecc4 c17a | 1042 3466 
+  0x000001c787bd0724: 6690 c5f8 | 7748 b850 | e359 e3c7 
+
+  0x000001c787bd0730: ;   {virtual_call}
+  0x000001c787bd0730: 0100 00e8 
+
+  0x000001c787bd0734: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokeinterface render {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.Game::render@19 (line 48)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@187 (line 387)
+  0x000001c787bd0734: 88de a5ff | 4c8b 5c24 | 384d 8b4b | 104d 85c9 | 0f84 6a09 | 0000 49b8 | 901d d336 | f97f 0000 
+  0x000001c787bd0754: 498b d190 
+
+  0x000001c787bd0758: ;   {static_call}
+  0x000001c787bd0758: c5f8 77e8 
+
+  0x000001c787bd075c: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokestatic invokePV {reexecute=0 rethrow=0 return_oop=0}
+                      ; - org.lwjgl.glfw.GLFW::glfwSwapBuffers@17 (line 4937)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@196 (line 388)
+  0x000001c787bd075c: 60f9 f5ff | 488b 6c24 | 3844 0fb6 | 5d0d 4585 | db0f 854c | 0000 008b | 6d28 6666 | 0f1f 8400 
+  0x000001c787bd077c: 0000 0000 
+
+  0x000001c787bd0780: ; implicit exception: dispatches to 0x000001c787bd12e8
+  0x000001c787bd0780: 458b 54ec 
+
+  0x000001c787bd0784: ;   {metadata('com/badlogic/gdx/backends/lwjgl3/DefaultLwjgl3Input')}
+  0x000001c787bd0784: 0841 81fa | 00e0 0201 | 0f85 e207 | 0000 498d | 0cec 440f | b659 110f | 1f44 0000 | 4585 db0f 
+  0x000001c787bd07a4: 855e 0200 | 0044 0fb6 | 5110 4585 | d20f 8515 | 0300 0044 | 8961 3044 | 8961 2cb8 | 0100 0000 
+  0x000001c787bd07c4: c5f8 7748 | 83c4 605d 
+
+  0x000001c787bd07cc: ;   {poll_return}
+  0x000001c787bd07cc: 493b a740 | 0300 000f | 87af 0b00 | 00c3 660f | 1f44 0000 
+
+  0x000001c787bd07e0: ; implicit exception: dispatches to 0x000001c787bd1308
+  0x000001c787bd07e0: 43c6 44cc | 1101 4789 | 64cc 0c47 | 8864 d411 | 458b d1e9 | 51fa ffff | 83f9 2075 | 2c66 6690 
+  0x000001c787bd0800: 443b d20f | 84c4 f7ff | ff48 8b7e | 288b 0f48 | 83c7 0848 | 85c0 f248 | af0f 8504 | 0000 0048 
+  0x000001c787bd0820: 8946 200f | 84a4 f7ff | ffba ccff | ffff 4c8b | 5424 384c | 8954 2420 | 8b4c 2440 | 448b d144 
+  0x000001c787bd0840: 8954 242c | 895c 2430 | 4489 5c24 | 3444 8944 | 2438 4489 | 6c24 3c44 | 894c 2440 
+
+  0x000001c787bd085c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd085c: c5f8 77e8 
+
+  0x000001c787bd0860: ; ImmutableOopMap {[32]=Oop [44]=NarrowOop [48]=NarrowOop [52]=NarrowOop [56]=NarrowOop }
+                      ;*invokestatic arraycopy {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.utils.Array::addAll@56 (line 150)
+                      ; - com.badlogic.gdx.utils.Array::addAll@10 (line 133)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@26 (line 369)
+  0x000001c787bd0860: 9c1a 9bff 
+
+  0x000001c787bd0864: ;   {metadata('java/lang/Runnable')}
+  0x000001c787bd0864: 48b8 60c8 | 019e c701 | 0000 488b | 7e28 8b0f | 4883 c708 | 4885 c0f2 | 48af 0f85 | 0400 0000 
+  0x000001c787bd0884: 4889 4620 | 0f84 29fa | ffff bade | ffff ff44 | 8b5c 2428 | 4489 5c24 | 204c 8944 | 2428 6690 
+  0x000001c787bd08a4: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd08a4: c5f8 77e8 
+
+  0x000001c787bd08a8: ; ImmutableOopMap {[32]=NarrowOop [40]=Oop [56]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@69 (line 372)
+  0x000001c787bd08a8: 541a 9bff | 4589 5cfc | 3c49 8944 | fc20 4589 | 64fc 3841 | bb01 0000 | 00e9 cafd | ffff 4c8b 
+  0x000001c787bd08c8: 5424 204c | 8954 2430 | 448b 5cae | 1045 85db | 7425 4d8b | 5720 498b | cb48 c1e1 | 034d 85d2 
+  0x000001c787bd08e8: 0f84 f703 | 0000 4d8b | 5f30 4b89 | 4c13 f849 | 83c2 f84d | 8957 204c | 8b54 2430 | 4c89 5424 
+  0x000001c787bd0908: 20e9 edf7 | ffff 4c8b | 5424 204c | 8954 2430 | 448b 54ae | 1466 6690 | 4585 d274 | 254d 8b5f 
+  0x000001c787bd0928: 2049 8bca | 48c1 e103 | 4d85 db0f | 84c4 0300 | 004d 8b57 | 304b 894c | 1af8 4983 | c3f8 4d89 
+  0x000001c787bd0948: 5f20 4c8b | 5424 304c | 8954 2420 | e9b2 f7ff | ff44 8b54 | ae14 6690 | 4585 d20f | 84f2 faff 
+  0x000001c787bd0968: ff4d 8b47 | 2049 8bca | 48c1 e103 | 4d85 c00f | 8498 0300 | 0044 895c | 2428 4c8b | 5424 384c 
+  0x000001c787bd0988: 8954 2420 | 4d8b 5730 | 4b89 4c02 | f849 83c0 | f84d 8947 | 204c 8b54 | 2420 4c89 | 5424 3844 
+  0x000001c787bd09a8: 8b5c 2428 | e9aa faff | ff44 8b54 | ae10 4585 | d20f 848c | faff ff4d | 8b47 2049 | 8bca 48c1 
+  0x000001c787bd09c8: e103 4d85 | c00f 8469 | 0300 0044 | 895c 2428 | 4c8b 5424 | 384c 8954 | 2420 4d8b | 5730 4b89 
+  0x000001c787bd09e8: 4c02 f849 | 83c0 f84d | 8947 204c | 8b54 2420 | 4c89 5424 | 3844 8b5c | 2428 e944 | faff ff44 
+  0x000001c787bd0a08: 8861 1144 | 8b59 4043 | 8b6c dc0c | 85ed 0f86 | 8dfd ffff | 448b c541 | ffc8 443b | c50f 8331 
+  0x000001c787bd0a28: 0700 004c | 63d5 4f8d | 04dc 41bb | 0400 0000 | 83fd 044d | 0f4d d345 | 8bd2 33db | 4588 6418 
+  0x000001c787bd0a48: 10ff c341 | 3bda 7cf4 | 8bd5 83c2 | fd3b da7d | 5ac5 f9ef | c0bf a00f | 0000 448b | cd44 2bcb 
+  0x000001c787bd0a68: 4183 c1fd | 33f6 3bd3 | 440f 4cce | 4181 f9a0 | 0f00 0044 | 0f47 cf44 | 03cb 6666 | 0f1f 8400 
+  0x000001c787bd0a88: 0000 0000 | 6666 6690 | c4c1 797e | 4418 1083 | c304 660f | 1f44 0000 | 413b d97c | eb4d 8b9f 
+  0x000001c787bd0aa8: ; ImmutableOopMap {r8=Oop rcx=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::prepareNext@33 (line 196)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+  0x000001c787bd0aa8: 4803 0000 
+
+  0x000001c787bd0aac: ;   {poll}
+  0x000001c787bd0aac: 4185 033b | da7c af3b | dd0f 8dee | fcff ff90 | 4588 6418 | 10ff c33b | dd7c f5e9 | ddfc ffff 
+  0x000001c787bd0acc: 4488 6110 | 448b 5118 
+
+  0x000001c787bd0ad4: ; implicit exception: dispatches to 0x000001c787bd1368
+  0x000001c787bd0ad4: 438b 6cd4 | 0c85 ed0f | 1f44 0000 | 0f86 d1fc | ffff 448b | dd41 ffcb | 443b dd0f | 8353 0600 
+  0x000001c787bd0af4: 004c 63dd | 4b8d 1cd4 | 448b d341 | 83e2 0f41 | b8ff ffff | ff45 2bc2 | 41ba 0400 | 0000 c442 
+  0x000001c787bd0b14: a8f5 d049 | 83c2 014d | 3bda 4d0f | 4cd3 458b | d245 33c0 | 4688 6403 | 1041 ffc0 | 453b c27c 
+  0x000001c787bd0b34: f344 8bcd | 4183 c1f1 | 0f1f 4000 | 453b c10f | 8d5c 0000 | 00ba 803e | 0000 c5f9 | efc0 448b 
+  0x000001c787bd0b54: dd45 2bd8 | 4183 c3f1 | 4533 d245 | 3bc8 450f | 4cda 4181 | fb80 3e00 | 0044 0f47 | da45 03d8 
+  0x000001c787bd0b74: 0f1f 8400 | 0000 0000 | 6666 6690 | c4a1 7a7f | 4403 1041 | 83c0 1045 | 3bc3 7cf0 | 4d8b 9f48 
+  0x000001c787bd0b94: ; ImmutableOopMap {rcx=Oop rbx=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::prepareNext@69 (line 203)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+                      ;   {poll}
+  0x000001c787bd0b94: 0300 0041 | 8503 660f | 1f44 0000 | 453b c17c | ad44 3bc5 | 0f8d 09fc | ffff 6690 | 4688 6403 
+  0x000001c787bd0bb4: 1041 ffc0 | 443b c57c | f366 6690 | e9f2 fbff | ff44 8b5c | ae10 4585 | db0f 84b8 | f4ff ff4c 
+  0x000001c787bd0bd4: 8b54 2420 | 4c89 5424 | 284d 8b57 | 2049 8bcb | 48c1 e103 | 4d85 d20f | 8427 0300 | 004d 8b5f 
+  0x000001c787bd0bf4: 304b 894c | 13f8 4983 | c2f8 4d89 | 5720 4c8b | 5424 284c | 8954 2420 | e97a f4ff | ff44 8b54 
+  0x000001c787bd0c14: ae10 4585 | d20f 84b7 | f7ff ff4d | 8b47 2049 | 8bca 48c1 | e103 4d85 | c00f 8402 | 0300 0044 
+  0x000001c787bd0c34: 895c 2420 | 488b 7c24 | 384d 8b57 | 304b 894c | 02f8 4983 | c0f8 4d89 | 4720 4889 | 7c24 3844 
+  0x000001c787bd0c54: 8b5c 2420 | e979 f7ff | ff44 8b44 | ae10 4585 | c00f 84e0 | f4ff ff4d | 8b5f 2049 | 8bc8 48c1 
+  0x000001c787bd0c74: e103 4d85 | db0f 846d | 0400 0044 | 8b54 2440 | 418b fa48 | 8b5c 2438 | 4d8b 5730 | 4b89 4c1a 
+  0x000001c787bd0c94: f849 83c3 | f84d 895f | 2048 895c | 2438 897c | 2440 e9a0 | f4ff ff44 | 8b54 ae10 | 4585 d20f 
+  0x000001c787bd0cb4: 84dc f7ff | ff4d 8b47 | 2049 8bca | 48c1 e103 | 4d85 c00f | 8448 0400 | 004d 8b57 | 304b 894c 
+  0x000001c787bd0cd4: 02f8 4983 | c0f8 4d89 | 4720 6690 | e9b0 f7ff | ff49 8bd7 | c5f8 7749 | bae0 4894 | 81f8 7f00 
+  0x000001c787bd0cf4: 0041 ffd2 | e902 fcff | ff49 8bd7 | c5f8 7749 | bae0 4894 | 81f8 7f00 | 0041 ffd2 | e935 fcff 
+  0x000001c787bd0d14: ff44 895c | 2428 4c8b | 5424 384c | 8954 2420 | 498b d7c5 | f877 49ba | e048 9481 | f87f 0000 
+  0x000001c787bd0d34: 41ff d2e9 | 61fc ffff | 4489 5c24 | 284c 8b54 | 2438 4c89 | 5424 2049 | 8bd7 c5f8 | 7749 bae0 
+  0x000001c787bd0d54: 4894 81f8 | 7f00 0041 | ffd2 6690 | e98e fcff | ffba e4ff | ffff 4c8b | 5424 384c | 8954 2420 
+  0x000001c787bd0d74: 4c89 6c24 | 2848 8944 | 24f8 8b44 | 2444 8944 | 2430 488b | 4424 f844 | 8b54 2440 | 4489 5424 
+  0x000001c787bd0d94: 3c44 8974 | 2444 6690 
+
+  0x000001c787bd0d9c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0d9c: c5f8 77e8 
+
+  0x000001c787bd0da0: ; ImmutableOopMap {[32]=Oop [40]=Oop [60]=NarrowOop [68]=NarrowOop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.Arrays::fill@20 (line 3455)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@33 (line 370)
+  0x000001c787bd0da0: 5c15 9bff | bae4 ffff | ff4c 8b54 | 2438 4c89 | 5424 204c | 896c 2428 | 4489 7424 | 3044 895c 
+  0x000001c787bd0dc0: 243c 6690 
+
+  0x000001c787bd0dc4: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0dc4: c5f8 77e8 
+
+  0x000001c787bd0dc8: ; ImmutableOopMap {[32]=Oop [40]=Oop [60]=NarrowOop }
+                      ;*aastore {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.Arrays::fill@20 (line 3455)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@112 (line 376)
+  0x000001c787bd0dc8: 3415 9bff | baf6 ffff | ff48 8b6c | 2438 6690 
+
+  0x000001c787bd0dd8: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0dd8: c5f8 77e8 
+
+  0x000001c787bd0ddc: ; ImmutableOopMap {rbp=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@17 (line 368)
+  0x000001c787bd0ddc: 2015 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd0de8: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0de8: c5f8 77e8 
+
+  0x000001c787bd0dec: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokevirtual clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@112 (line 376)
+  0x000001c787bd0dec: 1015 9bff | 488b d14c | 8d44 2450 | 488b 6c24 | 3848 894c | 2428 4889 | 4c24 3090 
+
+  0x000001c787bd0e08: ;   {runtime_call _complete_monitor_locking_Java}
+  0x000001c787bd0e08: c5f8 77e8 
+
+  0x000001c787bd0e0c: ; ImmutableOopMap {rbp=Oop [40]=Oop [48]=Oop [56]=Oop [64]=NarrowOop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@17 (line 368)
+  0x000001c787bd0e0c: 70a9 a5ff | 488b 4c24 | 28e9 1af1 | ffff bacc | ffff ff4c | 8b54 2438 | 4c89 5424 | 208b 4c24 
+  0x000001c787bd0e2c: 4044 8bd1 | 4489 5424 | 2c89 5c24 | 3044 895c | 2434 4489 | 4424 3844 | 896c 243c | 4489 4c24 
+  0x000001c787bd0e4c: 4066 6690 
+
+  0x000001c787bd0e50: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0e50: c5f8 77e8 
+
+  0x000001c787bd0e54: ; ImmutableOopMap {[32]=Oop [44]=NarrowOop [48]=NarrowOop [52]=NarrowOop [56]=NarrowOop }
+                      ;*invokestatic arraycopy {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.utils.Array::addAll@56 (line 150)
+                      ; - com.badlogic.gdx.utils.Array::addAll@10 (line 133)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@26 (line 369)
+  0x000001c787bd0e54: a814 9bff | bade ffff | ff44 8b54 | 2440 4489 | 5424 2c90 
+
+  0x000001c787bd0e68: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0e68: c5f8 77e8 
+
+  0x000001c787bd0e6c: ; ImmutableOopMap {rbp=NarrowOop [44]=NarrowOop [56]=Oop [64]=NarrowOop }
+                      ;*invokevirtual clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@33 (line 370)
+  0x000001c787bd0e6c: 9014 9bff | 488b 4c24 | 2048 8d54 | 2450 4d8b | c766 6690 | c5f8 7749 | ba50 29d5 | 81f8 7f00 
+  0x000001c787bd0e8c: 0041 ffd2 | e960 f3ff | ffba deff | ffff 895c | 2420 6690 
+
+  0x000001c787bd0ea0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0ea0: c5f8 77e8 
+
+  0x000001c787bd0ea4: ; ImmutableOopMap {[32]=NarrowOop [56]=Oop }
+                      ;*invokevirtual clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@112 (line 376)
+  0x000001c787bd0ea4: 5814 9bff | 488b 5424 | 384c 8d44 | 2450 6690 
+
+  0x000001c787bd0eb4: ;   {runtime_call _complete_monitor_locking_Java}
+  0x000001c787bd0eb4: c5f8 77e8 
+
+  0x000001c787bd0eb8: ; ImmutableOopMap {[56]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@134 (line 380)
+  0x000001c787bd0eb8: c4a8 a5ff | 0f1f 4000 | e9a1 f6ff | ff48 8b4c | 2438 488d | 5424 504d | 8bc7 6666 | 0f1f 8400 
+  0x000001c787bd0ed8: 0000 0000 | 6666 6690 | c5f8 7749 | ba50 29d5 | 81f8 7f00 | 0041 ffd2 | e934 f7ff | ffba deff 
+  0x000001c787bd0ef8: ffff 6690 
+
+  0x000001c787bd0efc: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0efc: c5f8 77e8 
+
+  0x000001c787bd0f00: ; ImmutableOopMap {rbp=NarrowOop [56]=Oop }
+                      ;*invokeinterface render {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@187 (line 387)
+  0x000001c787bd0f00: fc13 9bff | bade ffff | ff44 8944 | 2428 6690 
+
+  0x000001c787bd0f10: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0f10: c5f8 77e8 
+
+  0x000001c787bd0f14: ; ImmutableOopMap {rbp=NarrowOop [40]=NarrowOop [56]=Oop }
+                      ;*invokeinterface getDeltaTime {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.Game::render@14 (line 48)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@187 (line 387)
+  0x000001c787bd0f14: e813 9bff | 498b d70f | 1f44 0000 | c5f8 7749 | bae0 4894 | 81f8 7f00 | 0041 ffd2 | e9cd fcff 
+  0x000001c787bd0f34: ff44 895c | 2420 488b | 7c24 3849 | 8bd7 c5f8 | 7749 bae0 | 4894 81f8 | 7f00 0041 | ffd2 e9f7 
+  0x000001c787bd0f54: fcff ffba | f6ff ffff 
+
+  0x000001c787bd0f5c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0f5c: c5f8 77e8 
+
+  0x000001c787bd0f60: ; ImmutableOopMap {rbp=NarrowOop [56]=Oop }
+                      ;*invokevirtual drain {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::update@8 (line 189)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@126 (line 378)
+  0x000001c787bd0f60: 9c13 9bff | bade ffff | ff66 6690 
+
+  0x000001c787bd0f6c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0f6c: c5f8 77e8 
+
+  0x000001c787bd0f70: ; ImmutableOopMap {rbp=NarrowOop [56]=Oop }
+                      ;*invokeinterface update {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@126 (line 378)
+  0x000001c787bd0f70: 8c13 9bff | bade ffff | ff66 6690 
+
+  0x000001c787bd0f7c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0f7c: c5f8 77e8 
+
+  0x000001c787bd0f80: ; ImmutableOopMap {rbp=NarrowOop }
+                      ;*invokeinterface prepareNext {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+  0x000001c787bd0f80: 7c13 9bff | ba45 ffff | ff66 6690 
+
+  0x000001c787bd0f8c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0f8c: c5f8 77e8 
+
+  0x000001c787bd0f90: ; ImmutableOopMap {[56]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@4 (line 365)
+  0x000001c787bd0f90: 6c13 9bff | ba45 ffff | ff4c 8b54 | 2438 4c89 | 5424 208b | 4c24 4044 | 8bd1 4489 | 5424 2c89 
+  0x000001c787bd0fb0: 5c24 3044 | 895c 2434 | 4489 4c24 | 3844 8944 | 243c 8974 | 2440 6690 
+
+  0x000001c787bd0fc8: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0fc8: c5f8 77e8 
+
+  0x000001c787bd0fcc: ; ImmutableOopMap {[32]=Oop [44]=NarrowOop [48]=NarrowOop [52]=NarrowOop [60]=NarrowOop }
+                      ;*if_icmple {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array::addAll@19 (line 149)
+                      ; - com.badlogic.gdx.utils.Array::addAll@10 (line 133)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@26 (line 369)
+  0x000001c787bd0fcc: 3013 9bff | ba3d ffff | ff4c 8b54 | 2438 498b | ea4c 896c | 2420 4489 | 4424 3044 | 8944 2434 
+  0x000001c787bd0fec: 448b 5424 | 4044 8954 | 243c 4489 | 7424 4090 
+
+  0x000001c787bd0ffc: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd0ffc: c5f8 77e8 
+
+  0x000001c787bd1000: ; ImmutableOopMap {rbp=Oop [32]=Oop [60]=NarrowOop [64]=NarrowOop }
+                      ;*if_icmple {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.Arrays::rangeCheck@2 (line 717)
+                      ; - java.util.Arrays::fill@4 (line 3453)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@33 (line 370)
+  0x000001c787bd1000: fc12 9bff | ba45 ffff | ff89 5c24 | 2866 6690 
+
+  0x000001c787bd1010: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1010: c5f8 77e8 
+
+  0x000001c787bd1014: ; ImmutableOopMap {[40]=NarrowOop [56]=Oop }
+                      ;*ifeq {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array::iterator@3 (line 487)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@50 (line 372)
+  0x000001c787bd1014: e812 9bff | ba45 ffff | ff44 8954 | 242c 6690 
+
+  0x000001c787bd1024: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1024: c5f8 77e8 
+
+  0x000001c787bd1028: ; ImmutableOopMap {[44]=NarrowOop [56]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array$ArrayIterator::hasNext@4 (line 636)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@55 (line 372)
+  0x000001c787bd1028: d412 9bff | ba3d ffff | ff48 8b6c | 2438 4c89 | 6c24 2044 | 8974 242c | 4489 7424 | 3044 895c 
+  0x000001c787bd1048: 2434 6690 
+
+  0x000001c787bd104c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd104c: c5f8 77e8 
+
+  0x000001c787bd1050: ; ImmutableOopMap {rbp=Oop [32]=Oop [52]=NarrowOop }
+                      ;*if_icmple {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) java.util.Arrays::rangeCheck@2 (line 717)
+                      ; - java.util.Arrays::fill@4 (line 3453)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@112 (line 376)
+  0x000001c787bd1050: ac12 9bff | ba45 ffff | ff49 c7c2 | ffff ffff | 493b dabd | ffff ffff | 7c08 400f | 95c5 400f 
+  0x000001c787bd1070: b6ed 897c | 2428 4889 | 4424 3090 
+
+  0x000001c787bd107c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd107c: c5f8 77e8 
+
+  0x000001c787bd1080: ; ImmutableOopMap {[40]=NarrowOop [56]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.Lwjgl3Graphics::update@12 (line 173)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@180 (line 386)
+  0x000001c787bd1080: 7c12 9bff | ba45 ffff | ff89 7c24 | 2848 8944 | 2430 6690 
+
+  0x000001c787bd1094: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1094: c5f8 77e8 
+
+  0x000001c787bd1098: ; ImmutableOopMap {[40]=NarrowOop [56]=Oop }
+                      ;*ifeq {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.Lwjgl3Graphics::update@24 (line 174)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@180 (line 386)
+  0x000001c787bd1098: 6412 9bff | ba45 ffff | ff4c 8954 | 2420 4489 | 4424 2890 
+
+  0x000001c787bd10ac: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd10ac: c5f8 77e8 
+
+  0x000001c787bd10b0: ; ImmutableOopMap {[32]=Oop [40]=NarrowOop [56]=Oop }
+                      ;*ifnull {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.Game::render@4 (line 48)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@187 (line 387)
+  0x000001c787bd10b0: 4c12 9bff | ba45 ffff | ff45 33d2 | 4d3b cabd | ffff ffff | 7c08 400f | 95c5 400f | b6ed 4c89 
+  0x000001c787bd10d0: 4c24 3090 
+
+  0x000001c787bd10d4: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd10d4: c5f8 77e8 
+
+  0x000001c787bd10d8: ; ImmutableOopMap {[56]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) org.lwjgl.system.Checks::check@3 (line 187)
+                      ; - org.lwjgl.glfw.GLFW::glfwSwapBuffers@11 (line 4935)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@196 (line 388)
+  0x000001c787bd10d8: 2412 9bff | ba45 ffff | ff66 6690 
+
+  0x000001c787bd10e4: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd10e4: c5f8 77e8 
+
+  0x000001c787bd10e8: ; ImmutableOopMap {[56]=Oop }
+                      ;*ifeq {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@99 (line 375)
+  0x000001c787bd10e8: 1412 9bff | 448b 5424 | 4041 8bfa | 488b 5c24 | 3849 8bd7 | 0f1f 4000 | c5f8 7749 | bae0 4894 
+  0x000001c787bd1108: 81f8 7f00 | 0041 ffd2 | e988 fbff | ff41 8bfb | 498b d70f | 1f44 0000 | c5f8 7749 | bae0 4894 
+  0x000001c787bd1128: 81f8 7f00 | 0041 ffd2 | 448b dfe9 | 5df3 ffff | ba45 ffff | ff66 6690 
+
+  0x000001c787bd1140: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1140: c5f8 77e8 
+
+  0x000001c787bd1144: ; ImmutableOopMap {[40]=NarrowOop [56]=Oop }
+                      ;*ifne {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array$ArrayIterator::hasNext@4 (line 636)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@55 (line 372)
+  0x000001c787bd1144: b811 9bff | ba76 ffff | ff48 894c | 2420 6690 
+
+  0x000001c787bd1154: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1154: c5f8 77e8 
+
+  0x000001c787bd1158: ; ImmutableOopMap {[32]=Oop }
+                      ;*if_icmpge {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::prepareNext@56 (line 203)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+  0x000001c787bd1158: a411 9bff | ba76 ffff | ff48 894c | 2420 6690 
+
+  0x000001c787bd1168: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1168: c5f8 77e8 
+
+  0x000001c787bd116c: ; ImmutableOopMap {[32]=Oop }
+                      ;*if_icmpge {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::prepareNext@20 (line 196)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+  0x000001c787bd116c: 9011 9bff | 488b d0eb | 1248 8bd0 | eb0d 488b | d0eb 0848 | 8bd0 eb03 | 488b d0c5 | f877 4883 
+  0x000001c787bd118c: ;   {runtime_call _rethrow_Java}
+  0x000001c787bd118c: c460 5de9 | 6c0a a6ff | baf6 ffff | ff48 8b6c | 2438 448b | 4424 4044 | 8954 2424 | 458b d044 
+  0x000001c787bd11ac: 8954 2428 
+
+  0x000001c787bd11b0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd11b0: c5f8 77e8 
+
+  0x000001c787bd11b4: ; ImmutableOopMap {rbp=Oop [36]=NarrowOop [40]=NarrowOop [64]=NarrowOop }
+                      ;*invokevirtual addAll {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@26 (line 369)
+  0x000001c787bd11b4: 4811 9bff | baf6 ffff | ff48 8b6c | 2438 448b | 5c24 4045 | 8bd3 4489 | 5424 2490 
+
+  0x000001c787bd11d0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd11d0: c5f8 77e8 
+
+  0x000001c787bd11d4: ; ImmutableOopMap {rbp=Oop [36]=NarrowOop [64]=NarrowOop }
+                      ;*getfield items {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array::addAll@2 (line 133)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@26 (line 369)
+  0x000001c787bd11d4: 2811 9bff | baf6 ffff | ff48 8b6c | 2438 448b | 5424 4044 | 8954 2424 
+
+  0x000001c787bd11ec: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd11ec: c5f8 77e8 
+
+  0x000001c787bd11f0: ; ImmutableOopMap {rbp=Oop [36]=NarrowOop [64]=NarrowOop }
+                      ;*arraylength {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.utils.Array::addAll@18 (line 149)
+                      ; - com.badlogic.gdx.utils.Array::addAll@10 (line 133)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@26 (line 369)
+  0x000001c787bd11f0: 0c11 9bff | baf6 ffff | ff48 8b6c | 2438 448b | 5c24 4045 | 8bd3 4489 | 5424 2444 | 8944 2428 
+  0x000001c787bd1210: 4489 6c24 | 2c44 894c | 2430 6690 
+
+  0x000001c787bd121c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd121c: c5f8 77e8 
+
+  0x000001c787bd1220: ; ImmutableOopMap {rbp=Oop [36]=NarrowOop [40]=NarrowOop [64]=NarrowOop }
+                      ;*invokestatic arraycopy {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.utils.Array::addAll@56 (line 150)
+                      ; - com.badlogic.gdx.utils.Array::addAll@10 (line 133)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@26 (line 369)
+  0x000001c787bd1220: dc10 9bff | baf6 ffff | ff48 8b6c | 2438 448b | 5c24 4045 | 8bd3 4489 | 5424 2490 
+
+  0x000001c787bd123c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd123c: c5f8 77e8 
+
+  0x000001c787bd1240: ; ImmutableOopMap {rbp=Oop [36]=NarrowOop [64]=NarrowOop }
+                      ;*invokevirtual clear {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@33 (line 370)
+  0x000001c787bd1240: bc10 9bff | baf6 ffff | ff48 8b6c | 2438 448b | 5c24 4045 | 8bd3 4489 | 5424 2490 
+
+  0x000001c787bd125c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd125c: c5f8 77e8 
+
+  0x000001c787bd1260: ; ImmutableOopMap {rbp=Oop [36]=NarrowOop [64]=NarrowOop }
+                      ;*arraylength {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.Arrays::fill@1 (line 3453)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@33 (line 370)
+  0x000001c787bd1260: 9c10 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd126c: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd126c: c5f8 77e8 
+
+  0x000001c787bd1270: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokevirtual iterator {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@50 (line 372)
+  0x000001c787bd1270: 8c10 9bff | baf6 ffff | ff44 8954 | 2420 6690 
+
+  0x000001c787bd1280: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1280: c5f8 77e8 
+
+  0x000001c787bd1284: ; ImmutableOopMap {[32]=NarrowOop [56]=Oop }
+                      ;*getfield size {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array$ArrayIterator::hasNext@25 (line 640)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@55 (line 372)
+  0x000001c787bd1284: 7810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd1290: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1290: c5f8 77e8 
+
+  0x000001c787bd1294: ; ImmutableOopMap {[56]=Oop }
+                      ;*arraylength {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.util.Arrays::fill@1 (line 3453)
+                      ; - com.badlogic.gdx.utils.Array::clear@10 (line 385)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@112 (line 376)
+  0x000001c787bd1294: 6810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd12a0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd12a0: c5f8 77e8 
+
+  0x000001c787bd12a4: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokevirtual update {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@180 (line 386)
+  0x000001c787bd12a4: 5810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd12b0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd12b0: c5f8 77e8 
+
+  0x000001c787bd12b4: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokeinterface render {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@187 (line 387)
+  0x000001c787bd12b4: 4810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd12c0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd12c0: c5f8 77e8 
+
+  0x000001c787bd12c4: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokeinterface getDeltaTime {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.Game::render@14 (line 48)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@187 (line 387)
+  0x000001c787bd12c4: 3810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd12d0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd12d0: c5f8 77e8 
+
+  0x000001c787bd12d4: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokevirtual isContinuousRendering {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@96 (line 375)
+  0x000001c787bd12d4: 2810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd12e0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd12e0: c5f8 77e8 
+
+  0x000001c787bd12e4: ; ImmutableOopMap {[56]=Oop }
+                      ;*invokeinterface update {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@126 (line 378)
+  0x000001c787bd12e4: 1810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd12f0: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd12f0: c5f8 77e8 
+
+  0x000001c787bd12f4: ; ImmutableOopMap {}
+                      ;*invokeinterface prepareNext {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+  0x000001c787bd12f4: 0810 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd1300: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1300: c5f8 77e8 
+
+  0x000001c787bd1304: ; ImmutableOopMap {[56]=Oop }
+                      ;*putfield valid {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array$ArrayIterable::iterator@98 (line 697)
+                      ; - com.badlogic.gdx.utils.Array::iterator@39 (line 489)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@50 (line 372)
+  0x000001c787bd1304: f80f 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd1310: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1310: c5f8 77e8 
+
+  0x000001c787bd1314: ; ImmutableOopMap {[56]=Oop }
+                      ;*putfield index {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array$ArrayIterable::iterator@111 (line 700)
+                      ; - com.badlogic.gdx.utils.Array::iterator@39 (line 489)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@50 (line 372)
+  0x000001c787bd1314: e80f 9bff | ba45 ffff | ff89 5c24 | 2044 894c | 2424 6690 
+
+  0x000001c787bd1328: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1328: c5f8 77e8 
+
+  0x000001c787bd132c: ; ImmutableOopMap {[32]=NarrowOop [36]=NarrowOop [56]=Oop }
+                      ;*ifnonnull {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array::iterator@20 (line 488)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@50 (line 372)
+  0x000001c787bd132c: d00f 9bff | ba45 ffff | ff44 894c | 2420 4489 | 5424 2490 
+
+  0x000001c787bd1340: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1340: c5f8 77e8 
+
+  0x000001c787bd1344: ; ImmutableOopMap {[32]=NarrowOop [36]=NarrowOop [56]=Oop }
+                      ;*ifnonnull {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array$ArrayIterable::iterator@26 (line 688)
+                      ; - com.badlogic.gdx.utils.Array::iterator@39 (line 489)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@50 (line 372)
+  0x000001c787bd1344: b80f 9bff | baf4 ffff | ff66 6690 
+
+  0x000001c787bd1350: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1350: c5f8 77e8 
+
+  0x000001c787bd1354: ; ImmutableOopMap {[40]=NarrowOop [56]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@69 (line 372)
+  0x000001c787bd1354: a80f 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd1360: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1360: c5f8 77e8 
+
+  0x000001c787bd1364: ; ImmutableOopMap {[40]=NarrowOop [56]=Oop }
+                      ;*getfield size {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) com.badlogic.gdx.utils.Array$ArrayIterator::hasNext@25 (line 640)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@55 (line 372)
+  0x000001c787bd1364: 980f 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd1370: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1370: c5f8 77e8 
+
+  0x000001c787bd1374: ; ImmutableOopMap {}
+                      ;*arraylength {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::prepareNext@55 (line 203)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+  0x000001c787bd1374: 880f 9bff | baf6 ffff | ff66 6690 
+
+  0x000001c787bd1380: ;   {runtime_call UncommonTrapBlob}
+  0x000001c787bd1380: c5f8 77e8 
+
+  0x000001c787bd1384: ; ImmutableOopMap {}
+                      ;*arraylength {reexecute=0 rethrow=0 return_oop=0}
+                      ; - com.badlogic.gdx.backends.lwjgl3.DefaultLwjgl3Input::prepareNext@19 (line 196)
+                      ; - com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window::update@210 (line 391)
+  0x000001c787bd1384: 780f 9bff 
+
+  0x000001c787bd1388: ;   {internal_word}
+  0x000001c787bd1388: 49ba cc07 | bd87 c701 | 0000 4d89 | 9758 0300 
+
+  0x000001c787bd1398: ;   {runtime_call SafepointBlob}
+  0x000001c787bd1398: 00e9 6220 | 9bff f4f4 
+[Stub Code]
+  0x000001c787bd13a0: ;   {no_reloc}
+  0x000001c787bd13a0: 48bb 0000 | 0000 0000 
+
+  0x000001c787bd13a8: ;   {runtime_call}
+  0x000001c787bd13a8: 0000 e9fb 
+
+  0x000001c787bd13ac: ;   {static_stub}
+  0x000001c787bd13ac: ffff ff48 | bb00 0000 | 0000 0000 
+
+  0x000001c787bd13b8: ;   {runtime_call}
+  0x000001c787bd13b8: 00e9 fbff 
+
+  0x000001c787bd13bc: ;   {static_stub}
+  0x000001c787bd13bc: ffff 48bb | 0000 0000 | 0000 0000 
+
+  0x000001c787bd13c8: ;   {runtime_call}
+  0x000001c787bd13c8: e9fb ffff 
+
+  0x000001c787bd13cc: ;   {runtime_call ExceptionBlob}
+  0x000001c787bd13cc: ffe9 ae22 | a5ff e800 | 0000 0048 | 832c 2405 
+
+  0x000001c787bd13dc: ;   {runtime_call DeoptimizationBlob}
+  0x000001c787bd13dc: e9bf 129b | fff4 f4f4 | f4f4 f4f4 
+[/MachCode]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x000001c7e62de930, length=14, elements={
+0x000001c7f6a93f40, 0x000001c79de35930, 0x000001c79de367a0, 0x000001c79de46360,
+0x000001c79de49e30, 0x000001c79de4a7e0, 0x000001c79de4c1a0, 0x000001c79de50430,
+0x000001c79de592f0, 0x000001c79de66110, 0x000001c7e30f80a0, 0x000001c7e310eee0,
+0x000001c7e3ab1ed0, 0x000001c7eb69d960
+}
+
+Java Threads: ( => current thread )
+=>0x000001c7f6a93f40 JavaThread "main" [_thread_in_native, id=12772, stack(0x000000bc91b00000,0x000000bc91c00000)]
+  0x000001c79de35930 JavaThread "Reference Handler" daemon [_thread_blocked, id=20240, stack(0x000000bc92200000,0x000000bc92300000)]
+  0x000001c79de367a0 JavaThread "Finalizer" daemon [_thread_blocked, id=19936, stack(0x000000bc92300000,0x000000bc92400000)]
+  0x000001c79de46360 JavaThread "Signal Dispatcher" daemon [_thread_blocked, id=11372, stack(0x000000bc92400000,0x000000bc92500000)]
+  0x000001c79de49e30 JavaThread "Attach Listener" daemon [_thread_blocked, id=5316, stack(0x000000bc92500000,0x000000bc92600000)]
+  0x000001c79de4a7e0 JavaThread "Service Thread" daemon [_thread_blocked, id=20204, stack(0x000000bc92600000,0x000000bc92700000)]
+  0x000001c79de4c1a0 JavaThread "Monitor Deflation Thread" daemon [_thread_blocked, id=18504, stack(0x000000bc92700000,0x000000bc92800000)]
+  0x000001c79de50430 JavaThread "C2 CompilerThread0" daemon [_thread_blocked, id=16992, stack(0x000000bc92800000,0x000000bc92900000)]
+  0x000001c79de592f0 JavaThread "C1 CompilerThread0" daemon [_thread_blocked, id=19344, stack(0x000000bc92900000,0x000000bc92a00000)]
+  0x000001c79de66110 JavaThread "Sweeper thread" daemon [_thread_blocked, id=14988, stack(0x000000bc92a00000,0x000000bc92b00000)]
+  0x000001c7e30f80a0 JavaThread "Notification Thread" daemon [_thread_blocked, id=20384, stack(0x000000bc92b00000,0x000000bc92c00000)]
+  0x000001c7e310eee0 JavaThread "Common-Cleaner" daemon [_thread_blocked, id=3200, stack(0x000000bc92d00000,0x000000bc92e00000)]
+  0x000001c7e3ab1ed0 JavaThread "Thread-0" daemon [_thread_blocked, id=13204, stack(0x000000bc93400000,0x000000bc93500000)]
+  0x000001c7eb69d960 JavaThread "LWJGL3 Timer" daemon [_thread_blocked, id=19592, stack(0x000000bc93500000,0x000000bc93600000)]
+
+Other Threads:
+  0x000001c79de31930 VMThread "VM Thread" [stack: 0x000000bc92100000,0x000000bc92200000] [id=21304]
+  0x000001c7f6b1f2c0 WatcherThread [stack: 0x000000bc92c00000,0x000000bc92d00000] [id=7748]
+  0x000001c7f6b0aa40 GCTaskThread "GC Thread#0" [stack: 0x000000bc91c00000,0x000000bc91d00000] [id=19828]
+  0x000001c7eb852cc0 GCTaskThread "GC Thread#1" [stack: 0x000000bc93600000,0x000000bc93700000] [id=20612]
+  0x000001c7eb869150 GCTaskThread "GC Thread#2" [stack: 0x000000bc93700000,0x000000bc93800000] [id=10768]
+  0x000001c7eb869410 GCTaskThread "GC Thread#3" [stack: 0x000000bc93800000,0x000000bc93900000] [id=5604]
+  0x000001c7eb8696d0 GCTaskThread "GC Thread#4" [stack: 0x000000bc93900000,0x000000bc93a00000] [id=15724]
+  0x000001c7eb9e1280 GCTaskThread "GC Thread#5" [stack: 0x000000bc93a00000,0x000000bc93b00000] [id=3376]
+  0x000001c7eb9e1540 GCTaskThread "GC Thread#6" [stack: 0x000000bc93b00000,0x000000bc93c00000] [id=7140]
+  0x000001c7e3470400 GCTaskThread "GC Thread#7" [stack: 0x000000bc93c00000,0x000000bc93d00000] [id=13808]
+  0x000001c7f6b158e0 ConcurrentGCThread "G1 Main Marker" [stack: 0x000000bc91d00000,0x000000bc91e00000] [id=20168]
+  0x000001c7f6b16a90 ConcurrentGCThread "G1 Conc#0" [stack: 0x000000bc91e00000,0x000000bc91f00000] [id=19008]
+  0x000001c79dcf34d0 ConcurrentGCThread "G1 Refine#0" [stack: 0x000000bc91f00000,0x000000bc92000000] [id=18680]
+  0x000001c7f6b56580 ConcurrentGCThread "G1 Service" [stack: 0x000000bc92000000,0x000000bc92100000] [id=11464]
+
+Threads with active compile tasks:
+
+VM state: not at safepoint (normal execution)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x00000006c1400000, size: 5100 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x000001c79e000000-0x000001c79ebd0000-0x000001c79ebd0000), size 12386304, SharedBaseAddress: 0x000001c79e000000, ArchiveRelocationMode: 1.
+Compressed class space mapped at: 0x000001c79f000000-0x000001c7df000000, reserved size: 1073741824
+Narrow klass base: 0x000001c79e000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+
+GC Precious Log:
+ CPUs: 8 total, 8 available
+ Memory: 20389M
+ Large Page Support: Disabled
+ NUMA Support: Disabled
+ Compressed Oops: Enabled (Zero based)
+ Heap Region Size: 4M
+ Heap Min Capacity: 8M
+ Heap Initial Capacity: 320M
+ Heap Max Capacity: 5100M
+ Pre-touch: Disabled
+ Parallel Workers: 8
+ Concurrent Workers: 2
+ Concurrent Refinement Workers: 8
+ Periodic GC: Disabled
+
+Heap:
+ garbage-first heap   total 327680K, used 39666K [0x00000006c1400000, 0x0000000800000000)
+  region size 4096K, 7 young (28672K), 1 survivors (4096K)
+ Metaspace       used 6858K, committed 7040K, reserved 1114112K
+  class space    used 477K, committed 576K, reserved 1048576K
+
+Heap Regions: E=young(eden), S=young(survivor), O=old, HS=humongous(starts), HC=humongous(continues), CS=collection set, F=free, OA=open archive, CA=closed archive, TAMS=top-at-mark-start (previous, next)
+|   0|0x00000006c1400000, 0x00000006c1800000, 0x00000006c1800000|100%|HS|  |TAMS 0x00000006c1400000, 0x00000006c1400000| Complete 
+|   1|0x00000006c1800000, 0x00000006c1c00000, 0x00000006c1c00000|100%|HS|  |TAMS 0x00000006c1800000, 0x00000006c1800000| Complete 
+|   2|0x00000006c1c00000, 0x00000006c2000000, 0x00000006c2000000|100%|HS|  |TAMS 0x00000006c1c00000, 0x00000006c1c00000| Complete 
+|   3|0x00000006c2000000, 0x00000006c2400000, 0x00000006c2400000|100%|HS|  |TAMS 0x00000006c2000000, 0x00000006c2000000| Complete 
+|   4|0x00000006c2400000, 0x00000006c2800000, 0x00000006c2800000|100%|HS|  |TAMS 0x00000006c2400000, 0x00000006c2400000| Complete 
+|   5|0x00000006c2800000, 0x00000006c2800000, 0x00000006c2c00000|  0%| F|  |TAMS 0x00000006c2800000, 0x00000006c2800000| Untracked 
+|   6|0x00000006c2c00000, 0x00000006c2c00000, 0x00000006c3000000|  0%| F|  |TAMS 0x00000006c2c00000, 0x00000006c2c00000| Untracked 
+|   7|0x00000006c3000000, 0x00000006c3000000, 0x00000006c3400000|  0%| F|  |TAMS 0x00000006c3000000, 0x00000006c3000000| Untracked 
+|   8|0x00000006c3400000, 0x00000006c3400000, 0x00000006c3800000|  0%| F|  |TAMS 0x00000006c3400000, 0x00000006c3400000| Untracked 
+|   9|0x00000006c3800000, 0x00000006c3800000, 0x00000006c3c00000|  0%| F|  |TAMS 0x00000006c3800000, 0x00000006c3800000| Untracked 
+|  10|0x00000006c3c00000, 0x00000006c3c00000, 0x00000006c4000000|  0%| F|  |TAMS 0x00000006c3c00000, 0x00000006c3c00000| Untracked 
+|  11|0x00000006c4000000, 0x00000006c4000000, 0x00000006c4400000|  0%| F|  |TAMS 0x00000006c4000000, 0x00000006c4000000| Untracked 
+|  12|0x00000006c4400000, 0x00000006c4400000, 0x00000006c4800000|  0%| F|  |TAMS 0x00000006c4400000, 0x00000006c4400000| Untracked 
+|  13|0x00000006c4800000, 0x00000006c4800000, 0x00000006c4c00000|  0%| F|  |TAMS 0x00000006c4800000, 0x00000006c4800000| Untracked 
+|  14|0x00000006c4c00000, 0x00000006c4c00000, 0x00000006c5000000|  0%| F|  |TAMS 0x00000006c4c00000, 0x00000006c4c00000| Untracked 
+|  15|0x00000006c5000000, 0x00000006c5000000, 0x00000006c5400000|  0%| F|  |TAMS 0x00000006c5000000, 0x00000006c5000000| Untracked 
+|  16|0x00000006c5400000, 0x00000006c5400000, 0x00000006c5800000|  0%| F|  |TAMS 0x00000006c5400000, 0x00000006c5400000| Untracked 
+|  17|0x00000006c5800000, 0x00000006c5800000, 0x00000006c5c00000|  0%| F|  |TAMS 0x00000006c5800000, 0x00000006c5800000| Untracked 
+|  18|0x00000006c5c00000, 0x00000006c5c00000, 0x00000006c6000000|  0%| F|  |TAMS 0x00000006c5c00000, 0x00000006c5c00000| Untracked 
+|  19|0x00000006c6000000, 0x00000006c6000000, 0x00000006c6400000|  0%| F|  |TAMS 0x00000006c6000000, 0x00000006c6000000| Untracked 
+|  20|0x00000006c6400000, 0x00000006c6400000, 0x00000006c6800000|  0%| F|  |TAMS 0x00000006c6400000, 0x00000006c6400000| Untracked 
+|  21|0x00000006c6800000, 0x00000006c6800000, 0x00000006c6c00000|  0%| F|  |TAMS 0x00000006c6800000, 0x00000006c6800000| Untracked 
+|  22|0x00000006c6c00000, 0x00000006c6c00000, 0x00000006c7000000|  0%| F|  |TAMS 0x00000006c6c00000, 0x00000006c6c00000| Untracked 
+|  23|0x00000006c7000000, 0x00000006c7000000, 0x00000006c7400000|  0%| F|  |TAMS 0x00000006c7000000, 0x00000006c7000000| Untracked 
+|  24|0x00000006c7400000, 0x00000006c7400000, 0x00000006c7800000|  0%| F|  |TAMS 0x00000006c7400000, 0x00000006c7400000| Untracked 
+|  25|0x00000006c7800000, 0x00000006c7800000, 0x00000006c7c00000|  0%| F|  |TAMS 0x00000006c7800000, 0x00000006c7800000| Untracked 
+|  26|0x00000006c7c00000, 0x00000006c7c00000, 0x00000006c8000000|  0%| F|  |TAMS 0x00000006c7c00000, 0x00000006c7c00000| Untracked 
+|  27|0x00000006c8000000, 0x00000006c8000000, 0x00000006c8400000|  0%| F|  |TAMS 0x00000006c8000000, 0x00000006c8000000| Untracked 
+|  28|0x00000006c8400000, 0x00000006c8400000, 0x00000006c8800000|  0%| F|  |TAMS 0x00000006c8400000, 0x00000006c8400000| Untracked 
+|  29|0x00000006c8800000, 0x00000006c8800000, 0x00000006c8c00000|  0%| F|  |TAMS 0x00000006c8800000, 0x00000006c8800000| Untracked 
+|  30|0x00000006c8c00000, 0x00000006c8c00000, 0x00000006c9000000|  0%| F|  |TAMS 0x00000006c8c00000, 0x00000006c8c00000| Untracked 
+|  31|0x00000006c9000000, 0x00000006c9000000, 0x00000006c9400000|  0%| F|  |TAMS 0x00000006c9000000, 0x00000006c9000000| Untracked 
+|  32|0x00000006c9400000, 0x00000006c9400000, 0x00000006c9800000|  0%| F|  |TAMS 0x00000006c9400000, 0x00000006c9400000| Untracked 
+|  33|0x00000006c9800000, 0x00000006c9800000, 0x00000006c9c00000|  0%| F|  |TAMS 0x00000006c9800000, 0x00000006c9800000| Untracked 
+|  34|0x00000006c9c00000, 0x00000006c9c00000, 0x00000006ca000000|  0%| F|  |TAMS 0x00000006c9c00000, 0x00000006c9c00000| Untracked 
+|  35|0x00000006ca000000, 0x00000006ca000000, 0x00000006ca400000|  0%| F|  |TAMS 0x00000006ca000000, 0x00000006ca000000| Untracked 
+|  36|0x00000006ca400000, 0x00000006ca400000, 0x00000006ca800000|  0%| F|  |TAMS 0x00000006ca400000, 0x00000006ca400000| Untracked 
+|  37|0x00000006ca800000, 0x00000006ca800000, 0x00000006cac00000|  0%| F|  |TAMS 0x00000006ca800000, 0x00000006ca800000| Untracked 
+|  38|0x00000006cac00000, 0x00000006cac00000, 0x00000006cb000000|  0%| F|  |TAMS 0x00000006cac00000, 0x00000006cac00000| Untracked 
+|  39|0x00000006cb000000, 0x00000006cb000000, 0x00000006cb400000|  0%| F|  |TAMS 0x00000006cb000000, 0x00000006cb000000| Untracked 
+|  40|0x00000006cb400000, 0x00000006cb400000, 0x00000006cb800000|  0%| F|  |TAMS 0x00000006cb400000, 0x00000006cb400000| Untracked 
+|  41|0x00000006cb800000, 0x00000006cb800000, 0x00000006cbc00000|  0%| F|  |TAMS 0x00000006cb800000, 0x00000006cb800000| Untracked 
+|  42|0x00000006cbc00000, 0x00000006cbc00000, 0x00000006cc000000|  0%| F|  |TAMS 0x00000006cbc00000, 0x00000006cbc00000| Untracked 
+|  43|0x00000006cc000000, 0x00000006cc000000, 0x00000006cc400000|  0%| F|  |TAMS 0x00000006cc000000, 0x00000006cc000000| Untracked 
+|  44|0x00000006cc400000, 0x00000006cc400000, 0x00000006cc800000|  0%| F|  |TAMS 0x00000006cc400000, 0x00000006cc400000| Untracked 
+|  45|0x00000006cc800000, 0x00000006cc800000, 0x00000006ccc00000|  0%| F|  |TAMS 0x00000006cc800000, 0x00000006cc800000| Untracked 
+|  46|0x00000006ccc00000, 0x00000006ccc00000, 0x00000006cd000000|  0%| F|  |TAMS 0x00000006ccc00000, 0x00000006ccc00000| Untracked 
+|  47|0x00000006cd000000, 0x00000006cd000000, 0x00000006cd400000|  0%| F|  |TAMS 0x00000006cd000000, 0x00000006cd000000| Untracked 
+|  48|0x00000006cd400000, 0x00000006cd400000, 0x00000006cd800000|  0%| F|  |TAMS 0x00000006cd400000, 0x00000006cd400000| Untracked 
+|  49|0x00000006cd800000, 0x00000006cd800000, 0x00000006cdc00000|  0%| F|  |TAMS 0x00000006cd800000, 0x00000006cd800000| Untracked 
+|  50|0x00000006cdc00000, 0x00000006cdc00000, 0x00000006ce000000|  0%| F|  |TAMS 0x00000006cdc00000, 0x00000006cdc00000| Untracked 
+|  51|0x00000006ce000000, 0x00000006ce000000, 0x00000006ce400000|  0%| F|  |TAMS 0x00000006ce000000, 0x00000006ce000000| Untracked 
+|  52|0x00000006ce400000, 0x00000006ce400000, 0x00000006ce800000|  0%| F|  |TAMS 0x00000006ce400000, 0x00000006ce400000| Untracked 
+|  53|0x00000006ce800000, 0x00000006ce800000, 0x00000006cec00000|  0%| F|  |TAMS 0x00000006ce800000, 0x00000006ce800000| Untracked 
+|  54|0x00000006cec00000, 0x00000006cec00000, 0x00000006cf000000|  0%| F|  |TAMS 0x00000006cec00000, 0x00000006cec00000| Untracked 
+|  55|0x00000006cf000000, 0x00000006cf000000, 0x00000006cf400000|  0%| F|  |TAMS 0x00000006cf000000, 0x00000006cf000000| Untracked 
+|  56|0x00000006cf400000, 0x00000006cf400000, 0x00000006cf800000|  0%| F|  |TAMS 0x00000006cf400000, 0x00000006cf400000| Untracked 
+|  57|0x00000006cf800000, 0x00000006cf800000, 0x00000006cfc00000|  0%| F|  |TAMS 0x00000006cf800000, 0x00000006cf800000| Untracked 
+|  58|0x00000006cfc00000, 0x00000006cfc00000, 0x00000006d0000000|  0%| F|  |TAMS 0x00000006cfc00000, 0x00000006cfc00000| Untracked 
+|  59|0x00000006d0000000, 0x00000006d0000000, 0x00000006d0400000|  0%| F|  |TAMS 0x00000006d0000000, 0x00000006d0000000| Untracked 
+|  60|0x00000006d0400000, 0x00000006d0400000, 0x00000006d0800000|  0%| F|  |TAMS 0x00000006d0400000, 0x00000006d0400000| Untracked 
+|  61|0x00000006d0800000, 0x00000006d0800000, 0x00000006d0c00000|  0%| F|  |TAMS 0x00000006d0800000, 0x00000006d0800000| Untracked 
+|  62|0x00000006d0c00000, 0x00000006d0c00000, 0x00000006d1000000|  0%| F|  |TAMS 0x00000006d0c00000, 0x00000006d0c00000| Untracked 
+|  63|0x00000006d1000000, 0x00000006d1000000, 0x00000006d1400000|  0%| F|  |TAMS 0x00000006d1000000, 0x00000006d1000000| Untracked 
+|  64|0x00000006d1400000, 0x00000006d1400000, 0x00000006d1800000|  0%| F|  |TAMS 0x00000006d1400000, 0x00000006d1400000| Untracked 
+|  65|0x00000006d1800000, 0x00000006d1800000, 0x00000006d1c00000|  0%| F|  |TAMS 0x00000006d1800000, 0x00000006d1800000| Untracked 
+|  66|0x00000006d1c00000, 0x00000006d1c00000, 0x00000006d2000000|  0%| F|  |TAMS 0x00000006d1c00000, 0x00000006d1c00000| Untracked 
+|  67|0x00000006d2000000, 0x00000006d2000000, 0x00000006d2400000|  0%| F|  |TAMS 0x00000006d2000000, 0x00000006d2000000| Untracked 
+|  68|0x00000006d2400000, 0x00000006d2400000, 0x00000006d2800000|  0%| F|  |TAMS 0x00000006d2400000, 0x00000006d2400000| Untracked 
+|  69|0x00000006d2800000, 0x00000006d2800000, 0x00000006d2c00000|  0%| F|  |TAMS 0x00000006d2800000, 0x00000006d2800000| Untracked 
+|  70|0x00000006d2c00000, 0x00000006d2c00000, 0x00000006d3000000|  0%| F|  |TAMS 0x00000006d2c00000, 0x00000006d2c00000| Untracked 
+|  71|0x00000006d3000000, 0x00000006d3000000, 0x00000006d3400000|  0%| F|  |TAMS 0x00000006d3000000, 0x00000006d3000000| Untracked 
+|  72|0x00000006d3400000, 0x00000006d3400000, 0x00000006d3800000|  0%| F|  |TAMS 0x00000006d3400000, 0x00000006d3400000| Untracked 
+|  73|0x00000006d3800000, 0x00000006d3c00000, 0x00000006d3c00000|100%| E|  |TAMS 0x00000006d3800000, 0x00000006d3800000| Complete 
+|  74|0x00000006d3c00000, 0x00000006d3ebcac0, 0x00000006d4000000| 68%| S|CS|TAMS 0x00000006d3c00000, 0x00000006d3c00000| Complete 
+|  75|0x00000006d4000000, 0x00000006d4400000, 0x00000006d4400000|100%| E|  |TAMS 0x00000006d4000000, 0x00000006d4000000| Complete 
+|  76|0x00000006d4400000, 0x00000006d4800000, 0x00000006d4800000|100%| E|CS|TAMS 0x00000006d4400000, 0x00000006d4400000| Complete 
+|  77|0x00000006d4800000, 0x00000006d4c00000, 0x00000006d4c00000|100%| E|CS|TAMS 0x00000006d4800000, 0x00000006d4800000| Complete 
+|  78|0x00000006d4c00000, 0x00000006d5000000, 0x00000006d5000000|100%| E|CS|TAMS 0x00000006d4c00000, 0x00000006d4c00000| Complete 
+|  79|0x00000006d5000000, 0x00000006d5400000, 0x00000006d5400000|100%| E|CS|TAMS 0x00000006d5000000, 0x00000006d5000000| Complete 
+
+Card table byte_map: [0x000001c790060000,0x000001c790a60000] _byte_map_base: 0x000001c78ca56000
+
+Marking Bits (Prev, Next): (CMBitMap*) 0x000001c7f6b0b060, (CMBitMap*) 0x000001c7f6b0b0a0
+ Prev Bits: [0x000001c791460000, 0x000001c796410000)
+ Next Bits: [0x000001c796410000, 0x000001c79b3c0000)
+
+Polling page: 0x000001c7f6b60000
+
+Metaspace:
+
+Usage:
+  Non-class:      6.23 MB used.
+      Class:    477.88 KB used.
+       Both:      6.70 MB used.
+
+Virtual space:
+  Non-class space:       64.00 MB reserved,       6.31 MB ( 10%) committed,  1 nodes.
+      Class space:        1.00 GB reserved,     576.00 KB ( <1%) committed,  1 nodes.
+             Both:        1.06 GB reserved,       6.88 MB ( <1%) committed. 
+
+Chunk freelists:
+   Non-Class:  7.84 MB
+       Class:  15.40 MB
+        Both:  23.24 MB
+
+MaxMetaspaceSize: unlimited
+CompressedClassSpaceSize: 1.00 GB
+Initial GC threshold: 21.00 MB
+Current GC threshold: 21.00 MB
+CDS: on
+MetaspaceReclaimPolicy: balanced
+ - commit_granule_bytes: 65536.
+ - commit_granule_words: 8192.
+ - virtual_space_node_default_size: 8388608.
+ - enlarge_chunks_in_place: 1.
+ - new_chunks_are_fully_committed: 0.
+ - uncommit_free_chunks: 1.
+ - use_allocation_guard: 0.
+ - handle_deallocations: 1.
+
+
+Internal statistics:
+
+num_allocs_failed_limit: 0.
+num_arena_births: 142.
+num_arena_deaths: 0.
+num_vsnodes_births: 2.
+num_vsnodes_deaths: 0.
+num_space_committed: 108.
+num_space_uncommitted: 0.
+num_chunks_returned_to_freelist: 0.
+num_chunks_taken_from_freelist: 346.
+num_chunk_merges: 0.
+num_chunk_splits: 235.
+num_chunks_enlarged: 162.
+num_inconsistent_stats: 0.
+
+CodeHeap 'non-profiled nmethods': size=120000Kb used=1064Kb max_used=1064Kb free=118935Kb
+ bounds [0x000001c787ad0000, 0x000001c787d40000, 0x000001c78f000000]
+CodeHeap 'profiled nmethods': size=120000Kb used=2989Kb max_used=2989Kb free=117011Kb
+ bounds [0x000001c780000000, 0x000001c7802f0000, 0x000001c787530000]
+CodeHeap 'non-nmethods': size=5760Kb used=1673Kb max_used=1709Kb free=4086Kb
+ bounds [0x000001c787530000, 0x000001c7877a0000, 0x000001c787ad0000]
+ total_blobs=2915 nmethods=1788 adapters=1040
+ compilation: enabled
+              stopped_count=0, restarted_count=0
+ full_count=0
+
+Compilation events (20 events):
+Event: 115.985 Thread 0x000001c79de592f0 1779       3       java.nio.Buffer::discardMark (6 bytes)
+Event: 115.986 Thread 0x000001c79de592f0 nmethod 1779 0x000001c7802e6910 code [0x000001c7802e6aa0, 0x000001c7802e6bb8]
+Event: 115.986 Thread 0x000001c79de592f0 1780       1       java.util.zip.ZipFile$ZipFileInputStream::size (5 bytes)
+Event: 115.986 Thread 0x000001c79de592f0 nmethod 1780 0x000001c787bd9d90 code [0x000001c787bd9f20, 0x000001c787bd9ff8]
+Event: 115.987 Thread 0x000001c79de592f0 1781       3       java.util.regex.Pattern::qtype (39 bytes)
+Event: 115.988 Thread 0x000001c79de592f0 nmethod 1781 0x000001c7802e6c90 code [0x000001c7802e6e60, 0x000001c7802e70e8]
+Event: 115.992 Thread 0x000001c79de592f0 1782       3       java.io.File::getName (42 bytes)
+Event: 115.993 Thread 0x000001c79de592f0 nmethod 1782 0x000001c7802e7210 code [0x000001c7802e7460, 0x000001c7802e7cb8]
+Event: 115.994 Thread 0x000001c79de592f0 1783       3       jdk.internal.misc.Unsafe::weakCompareAndSetLong (11 bytes)
+Event: 115.994 Thread 0x000001c79de592f0 nmethod 1783 0x000001c7802e8010 code [0x000001c7802e81a0, 0x000001c7802e82d8]
+Event: 115.999 Thread 0x000001c79de592f0 1784       3       org.lwjgl.system.MemoryStack::callocInt (30 bytes)
+Event: 115.999 Thread 0x000001c79de592f0 nmethod 1784 0x000001c7802e8390 code [0x000001c7802e8560, 0x000001c7802e88a8]
+Event: 115.999 Thread 0x000001c79de592f0 1785       3       org.lwjgl.system.MemoryUtil::memSet (92 bytes)
+Event: 116.000 Thread 0x000001c79de592f0 nmethod 1785 0x000001c7802e8a10 code [0x000001c7802e8bc0, 0x000001c7802e8dd8]
+Event: 116.000 Thread 0x000001c79de592f0 1786       3       java.lang.invoke.DirectMethodHandle::allocateInstance (16 bytes)
+Event: 116.000 Thread 0x000001c79de592f0 nmethod 1786 0x000001c7802e8e90 code [0x000001c7802e9040, 0x000001c7802e9268]
+Event: 116.000 Thread 0x000001c79de592f0 1787       3       java.lang.invoke.DirectMethodHandle::constructorMethod (10 bytes)
+Event: 116.000 Thread 0x000001c79de592f0 nmethod 1787 0x000001c7802e9390 code [0x000001c7802e9520, 0x000001c7802e9718]
+Event: 116.000 Thread 0x000001c79de592f0 1788   !   3       sun.nio.cs.StreamDecoder::readBytes (271 bytes)
+Event: 116.002 Thread 0x000001c79de592f0 nmethod 1788 0x000001c7802e9810 code [0x000001c7802e9b20, 0x000001c7802eab48]
+
+GC Heap History (2 events):
+Event: 10.240 GC heap before
+{Heap before GC invocations=0 (full 0):
+ garbage-first heap   total 327680K, used 24576K [0x00000006c1400000, 0x0000000800000000)
+  region size 4096K, 5 young (20480K), 0 survivors (0K)
+ Metaspace       used 6107K, committed 6336K, reserved 1114112K
+  class space    used 412K, committed 512K, reserved 1048576K
+}
+Event: 10.246 GC heap after
+{Heap after GC invocations=1 (full 0):
+ garbage-first heap   total 327680K, used 2802K [0x00000006c1400000, 0x0000000800000000)
+  region size 4096K, 1 young (4096K), 1 survivors (4096K)
+ Metaspace       used 6107K, committed 6336K, reserved 1114112K
+  class space    used 412K, committed 512K, reserved 1048576K
+}
+
+Deoptimization events (20 events):
+Event: 32.944 Thread 0x000001c7f6a93f40 DEOPT PACKING pc=0x000001c787b9d214 sp=0x000000bc91bff1c0
+Event: 32.944 Thread 0x000001c7f6a93f40 DEOPT UNPACKING pc=0x000001c7875823a3 sp=0x000000bc91bff0f8 mode 2
+Event: 34.840 Thread 0x000001c7f6a93f40 DEOPT PACKING pc=0x000001c7802b397e sp=0x000000bc91bff110
+Event: 34.840 Thread 0x000001c7f6a93f40 DEOPT UNPACKING pc=0x000001c787582b43 sp=0x000000bc91bfe658 mode 0
+Event: 50.660 Thread 0x000001c7f6a93f40 Uncommon trap: trap_request=0xffffffde fr.pc=0x000001c787bb4cc8 relative=0x0000000000000128
+Event: 50.660 Thread 0x000001c7f6a93f40 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000001c787bb4cc8 method=jdk.internal.misc.Unsafe.allocateUninitializedArray(Ljava/lang/Class;I)Ljava/lang/Object; @ 51 c2
+Event: 50.660 Thread 0x000001c7f6a93f40 DEOPT PACKING pc=0x000001c787bb4cc8 sp=0x000000bc91bfed70
+Event: 50.660 Thread 0x000001c7f6a93f40 DEOPT UNPACKING pc=0x000001c7875823a3 sp=0x000000bc91bfecf8 mode 2
+Event: 50.677 Thread 0x000001c7f6a93f40 Uncommon trap: trap_request=0xffffffde fr.pc=0x000001c787bb4cc8 relative=0x0000000000000128
+Event: 50.677 Thread 0x000001c7f6a93f40 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000001c787bb4cc8 method=jdk.internal.misc.Unsafe.allocateUninitializedArray(Ljava/lang/Class;I)Ljava/lang/Object; @ 51 c2
+Event: 50.677 Thread 0x000001c7f6a93f40 DEOPT PACKING pc=0x000001c787bb4cc8 sp=0x000000bc91bfed70
+Event: 50.677 Thread 0x000001c7f6a93f40 DEOPT UNPACKING pc=0x000001c7875823a3 sp=0x000000bc91bfecf8 mode 2
+Event: 50.694 Thread 0x000001c7f6a93f40 Uncommon trap: trap_request=0xffffffde fr.pc=0x000001c787bb4cc8 relative=0x0000000000000128
+Event: 50.694 Thread 0x000001c7f6a93f40 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000001c787bb4cc8 method=jdk.internal.misc.Unsafe.allocateUninitializedArray(Ljava/lang/Class;I)Ljava/lang/Object; @ 51 c2
+Event: 50.694 Thread 0x000001c7f6a93f40 DEOPT PACKING pc=0x000001c787bb4cc8 sp=0x000000bc91bfed70
+Event: 50.694 Thread 0x000001c7f6a93f40 DEOPT UNPACKING pc=0x000001c7875823a3 sp=0x000000bc91bfecf8 mode 2
+Event: 50.711 Thread 0x000001c7f6a93f40 Uncommon trap: trap_request=0xffffffde fr.pc=0x000001c787bb4cc8 relative=0x0000000000000128
+Event: 50.711 Thread 0x000001c7f6a93f40 Uncommon trap: reason=class_check action=maybe_recompile pc=0x000001c787bb4cc8 method=jdk.internal.misc.Unsafe.allocateUninitializedArray(Ljava/lang/Class;I)Ljava/lang/Object; @ 51 c2
+Event: 50.711 Thread 0x000001c7f6a93f40 DEOPT PACKING pc=0x000001c787bb4cc8 sp=0x000000bc91bfed70
+Event: 50.711 Thread 0x000001c7f6a93f40 DEOPT UNPACKING pc=0x000001c7875823a3 sp=0x000000bc91bfecf8 mode 2
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (20 events):
+Event: 0.815 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4fd8578}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object, int, long)'> (0x00000006d4fd8578) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.817 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4fdde40}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, int)'> (0x00000006d4fdde40) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.821 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4ff2b80}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object, long, long)'> (0x00000006d4ff2b80) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.822 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4ff8c90}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, java.lang.Object, long)'> (0x00000006d4ff8c90) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.823 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4ffccd8}: 'java.lang.Object java.lang.invoke.Invokers$Holder.linkToTargetMethod(java.lang.Object, long, java.lang.Object)'> (0x00000006d4ffccd8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.826 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d48048a8}: 'int java.lang.invoke.DirectMethodHandle$Holder.invokeStaticInit(java.lang.Object, java.lang.Object, java.lang.Object, long)'> (0x00000006d48048a8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 0.868 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d48b9480}> (0x00000006d48b9480) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 0.868 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d48b9810}> (0x00000006d48b9810) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 0.933 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d497fc20}> (0x00000006d497fc20) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 0.933 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d497ff80}> (0x00000006d497ff80) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 1.026 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d4a1ab08}> (0x00000006d4a1ab08) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 1.026 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d4a1ae88}> (0x00000006d4a1ae88) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 1.835 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4a6ac08}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, long)'> (0x00000006d4a6ac08) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 2.295 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d442a510}> (0x00000006d442a510) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 2.295 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d442a8b0}> (0x00000006d442a8b0) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 2.305 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d443bc00}> (0x00000006d443bc00) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 2.306 Thread 0x000001c7f6a93f40 Exception <a 'sun/nio/fs/WindowsException'{0x00000006d443bed0}> (0x00000006d443bed0) 
+thrown [s\open\src\hotspot\share\prims\jni.cpp, line 516]
+Event: 5.363 Thread 0x000001c7f6a93f40 Implicit null exception at 0x000001c787b21de5 to 0x000001c787b22b88
+Event: 15.941 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4c622f8}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial(java.lang.Object, float, float, java.lang.Object)'> (0x00000006d4c622f8) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+Event: 15.955 Thread 0x000001c7f6a93f40 Exception <a 'java/lang/NoSuchMethodError'{0x00000006d4c80680}: 'java.lang.Object java.lang.invoke.DirectMethodHandle$Holder.invokeStatic(java.lang.Object, int, int)'> (0x00000006d4c80680) 
+thrown [s\open\src\hotspot\share\interpreter\linkResolver.cpp, line 759]
+
+VM Operations (20 events):
+Event: 58.007 Executing VM operation: Cleanup
+Event: 58.007 Executing VM operation: Cleanup done
+Event: 60.209 Executing VM operation: HandshakeAllThreads
+Event: 60.209 Executing VM operation: HandshakeAllThreads done
+Event: 65.212 Executing VM operation: Cleanup
+Event: 65.212 Executing VM operation: Cleanup done
+Event: 66.212 Executing VM operation: Cleanup
+Event: 66.213 Executing VM operation: Cleanup done
+Event: 82.221 Executing VM operation: Cleanup
+Event: 82.221 Executing VM operation: Cleanup done
+Event: 83.221 Executing VM operation: Cleanup
+Event: 83.221 Executing VM operation: Cleanup done
+Event: 85.222 Executing VM operation: Cleanup
+Event: 85.222 Executing VM operation: Cleanup done
+Event: 108.234 Executing VM operation: Cleanup
+Event: 108.234 Executing VM operation: Cleanup done
+Event: 113.237 Executing VM operation: Cleanup
+Event: 113.237 Executing VM operation: Cleanup done
+Event: 116.238 Executing VM operation: Cleanup
+Event: 116.238 Executing VM operation: Cleanup done
+
+Events (20 events):
+Event: 26.972 loading class jdk/internal/reflect/ByteVectorImpl
+Event: 26.972 loading class jdk/internal/reflect/ByteVector
+Event: 26.972 loading class jdk/internal/reflect/ByteVector done
+Event: 26.972 loading class jdk/internal/reflect/ByteVectorImpl done
+Event: 26.972 loading class jdk/internal/reflect/ClassFileAssembler
+Event: 26.973 loading class jdk/internal/reflect/ClassFileAssembler done
+Event: 26.973 loading class jdk/internal/reflect/UTF8
+Event: 26.973 loading class jdk/internal/reflect/UTF8 done
+Event: 26.974 loading class jdk/internal/reflect/Label
+Event: 26.974 loading class jdk/internal/reflect/Label done
+Event: 26.974 loading class jdk/internal/reflect/Label$PatchInfo
+Event: 26.974 loading class jdk/internal/reflect/Label$PatchInfo done
+Event: 26.975 loading class jdk/internal/reflect/MethodAccessorGenerator$1
+Event: 26.975 loading class jdk/internal/reflect/MethodAccessorGenerator$1 done
+Event: 26.975 loading class jdk/internal/reflect/ClassDefiner
+Event: 26.975 loading class jdk/internal/reflect/ClassDefiner done
+Event: 26.975 loading class jdk/internal/reflect/ClassDefiner$1
+Event: 26.975 loading class jdk/internal/reflect/ClassDefiner$1 done
+Event: 26.975 loading class jdk/internal/reflect/BootstrapConstructorAccessorImpl
+Event: 26.975 loading class jdk/internal/reflect/BootstrapConstructorAccessorImpl done
+
+
+Dynamic libraries:
+0x00007ff6ee560000 - 0x00007ff6ee570000 	C:\Program Files\Java\jdk-17.0.18\bin\java.exe
+0x00007ff9747f0000 - 0x00007ff9749e8000 	C:\Windows\SYSTEM32\ntdll.dll
+0x00007ff972a70000 - 0x00007ff972b32000 	C:\Windows\System32\KERNEL32.DLL
+0x00007ff971f60000 - 0x00007ff972256000 	C:\Windows\System32\KERNELBASE.dll
+0x00007ff972580000 - 0x00007ff972680000 	C:\Windows\System32\ucrtbase.dll
+0x00007ff950060000 - 0x00007ff95007e000 	C:\Program Files\Java\jdk-17.0.18\bin\VCRUNTIME140.dll
+0x00007ff950040000 - 0x00007ff950059000 	C:\Program Files\Java\jdk-17.0.18\bin\jli.dll
+0x00007ff9729b0000 - 0x00007ff972a61000 	C:\Windows\System32\ADVAPI32.dll
+0x00007ff973280000 - 0x00007ff97331e000 	C:\Windows\System32\msvcrt.dll
+0x00007ff973180000 - 0x00007ff97321f000 	C:\Windows\System32\sechost.dll
+0x00007ff972b40000 - 0x00007ff972c60000 	C:\Windows\System32\RPCRT4.dll
+0x00007ff971f30000 - 0x00007ff971f57000 	C:\Windows\System32\bcrypt.dll
+0x00007ff973320000 - 0x00007ff9734c1000 	C:\Windows\System32\USER32.dll
+0x00007ff95e040000 - 0x00007ff95e2db000 	C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256\COMCTL32.dll
+0x00007ff9727e0000 - 0x00007ff972802000 	C:\Windows\System32\win32u.dll
+0x00007ff973df0000 - 0x00007ff973e1b000 	C:\Windows\System32\GDI32.dll
+0x00007ff972330000 - 0x00007ff972449000 	C:\Windows\System32\gdi32full.dll
+0x00007ff9724e0000 - 0x00007ff97257d000 	C:\Windows\System32\msvcp_win.dll
+0x00007ff96c0f0000 - 0x00007ff96c0fa000 	C:\Windows\SYSTEM32\VERSION.dll
+0x00007ff972810000 - 0x00007ff97283f000 	C:\Windows\System32\IMM32.DLL
+0x00007ff950030000 - 0x00007ff95003c000 	C:\Program Files\Java\jdk-17.0.18\bin\vcruntime140_1.dll
+0x00007ff8b9a40000 - 0x00007ff8b9acd000 	C:\Program Files\Java\jdk-17.0.18\bin\msvcp140.dll
+0x00007ff881670000 - 0x00007ff882254000 	C:\Program Files\Java\jdk-17.0.18\bin\server\jvm.dll
+0x00007ff9741b0000 - 0x00007ff9741b8000 	C:\Windows\System32\PSAPI.DLL
+0x00007ff961120000 - 0x00007ff961147000 	C:\Windows\SYSTEM32\WINMM.dll
+0x00007ff95b160000 - 0x00007ff95b169000 	C:\Windows\SYSTEM32\WSOCK32.dll
+0x00007ff973590000 - 0x00007ff9735fb000 	C:\Windows\System32\WS2_32.dll
+0x00007ff96fcb0000 - 0x00007ff96fcc2000 	C:\Windows\SYSTEM32\kernel.appcore.dll
+0x00007ff950010000 - 0x00007ff95001a000 	C:\Program Files\Java\jdk-17.0.18\bin\jimage.dll
+0x00007ff96ab90000 - 0x00007ff96ad91000 	C:\Windows\SYSTEM32\DBGHELP.DLL
+0x00007ff95a7d0000 - 0x00007ff95a804000 	C:\Windows\SYSTEM32\dbgcore.DLL
+0x00007ff972450000 - 0x00007ff9724d2000 	C:\Windows\System32\bcryptPrimitives.dll
+0x00007ff94ffd0000 - 0x00007ff94fff6000 	C:\Program Files\Java\jdk-17.0.18\bin\java.dll
+0x00007ff8b9610000 - 0x00007ff8b96e7000 	C:\Program Files\Java\jdk-17.0.18\bin\jsvml.dll
+0x00007ff973600000 - 0x00007ff973d70000 	C:\Windows\System32\SHELL32.dll
+0x00007ff96feb0000 - 0x00007ff970655000 	C:\Windows\SYSTEM32\windows.storage.dll
+0x00007ff973e50000 - 0x00007ff9741a4000 	C:\Windows\System32\combase.dll
+0x00007ff9716f0000 - 0x00007ff97171b000 	C:\Windows\SYSTEM32\Wldp.dll
+0x00007ff9728e0000 - 0x00007ff9729ad000 	C:\Windows\System32\OLEAUT32.dll
+0x00007ff9742f0000 - 0x00007ff97439d000 	C:\Windows\System32\SHCORE.dll
+0x00007ff973220000 - 0x00007ff97327b000 	C:\Windows\System32\shlwapi.dll
+0x00007ff971db0000 - 0x00007ff971dd4000 	C:\Windows\SYSTEM32\profapi.dll
+0x00007ff8cdec0000 - 0x00007ff8cdedb000 	C:\Program Files\Java\jdk-17.0.18\bin\net.dll
+0x00007ff96c100000 - 0x00007ff96c20a000 	C:\Windows\SYSTEM32\WINHTTP.dll
+0x00007ff9714d0000 - 0x00007ff97153a000 	C:\Windows\system32\mswsock.dll
+0x00007ff8bb5d0000 - 0x00007ff8bb5e6000 	C:\Program Files\Java\jdk-17.0.18\bin\nio.dll
+0x00007ff8cf3c0000 - 0x00007ff8cf3d8000 	C:\Program Files\Java\jdk-17.0.18\bin\zip.dll
+0x000000006e700000 - 0x000000006e72d000 	C:\Users\Rayen\AppData\Local\Temp\libgdxRayen\2a9d7f76\gdx64.dll
+0x00007ff95cfb0000 - 0x00007ff95d02b000 	C:\Users\Rayen\AppData\Local\Temp\lwjgl_Rayen\3.3.3+5\x64\lwjgl.dll
+0x00007ff9292f0000 - 0x00007ff929560000 	C:\Users\Rayen\AppData\Local\Temp\lwjgl_Rayen\3.3.3+5\x64\jemalloc.dll
+0x00007ff936d30000 - 0x00007ff936db2000 	C:\Users\Rayen\AppData\Local\Temp\lwjgl_Rayen\3.3.3+5\x64\glfw.dll
+0x00007ff8f4f50000 - 0x00007ff8f4f95000 	C:\Windows\SYSTEM32\dinput8.dll
+0x00007ff8f4fd0000 - 0x00007ff8f4fe1000 	C:\Windows\SYSTEM32\xinput1_4.dll
+0x00007ff972260000 - 0x00007ff9722ae000 	C:\Windows\System32\cfgmgr32.dll
+0x00007ff971c10000 - 0x00007ff971c43000 	C:\Windows\SYSTEM32\DEVOBJ.dll
+0x00007ff96fba0000 - 0x00007ff96fbce000 	C:\Windows\SYSTEM32\dwmapi.dll
+0x00007ff9494e0000 - 0x00007ff949632000 	C:\Windows\SYSTEM32\inputhost.dll
+0x00007ff96e400000 - 0x00007ff96e557000 	C:\Windows\SYSTEM32\wintypes.dll
+0x00007ff96f0f0000 - 0x00007ff96f1e2000 	C:\Windows\SYSTEM32\CoreMessaging.dll
+0x00007ff96ed90000 - 0x00007ff96f0eb000 	C:\Windows\SYSTEM32\CoreUIComponents.dll
+0x00007ff96d2a0000 - 0x00007ff96d394000 	C:\Windows\SYSTEM32\PROPSYS.dll
+0x00007ff971060000 - 0x00007ff971093000 	C:\Windows\SYSTEM32\ntmarta.dll
+0x00007ff96f7c0000 - 0x00007ff96f85e000 	C:\Windows\system32\uxtheme.dll
+0x00007ff974400000 - 0x00007ff974515000 	C:\Windows\System32\MSCTF.dll
+0x00007ff929120000 - 0x00007ff9292e7000 	C:\Users\Rayen\AppData\Local\Temp\lwjgl_Rayen\3.3.3+5\x64\OpenAL.dll
+0x00007ff9741c0000 - 0x00007ff9742eb000 	C:\Windows\System32\ole32.dll
+0x00007ff972c60000 - 0x00007ff972d09000 	C:\Windows\System32\clbcatq.dll
+0x00007ff96b650000 - 0x00007ff96b6d5000 	C:\Windows\System32\MMDevApi.dll
+0x00007ff96b870000 - 0x00007ff96b9f1000 	C:\Windows\SYSTEM32\AUDIOSES.DLL
+0x00007ff971910000 - 0x00007ff97195b000 	C:\Windows\SYSTEM32\powrprof.dll
+0x00007ff9718f0000 - 0x00007ff971902000 	C:\Windows\SYSTEM32\UMPDC.dll
+0x00007ff96f890000 - 0x00007ff96f8a4000 	C:\Windows\SYSTEM32\resourcepolicyclient.dll
+0x00007ff95e2e0000 - 0x00007ff95e408000 	C:\Windows\SYSTEM32\opengl32.dll
+0x00007ff95d0e0000 - 0x00007ff95d10c000 	C:\Windows\SYSTEM32\GLU32.dll
+0x00007ff96ba30000 - 0x00007ff96bb36000 	C:\Windows\System32\AppXDeploymentClient.dll
+0x00007ff8c4040000 - 0x00007ff8c406b000 	C:\Windows\System32\DriverStore\FileRepository\u0382934.inf_amd64_cbf07db13ec1507d\B381983\atig6pxx.dll
+0x00007ff8c1230000 - 0x00007ff8c4038000 	C:\Windows\System32\DriverStore\FileRepository\u0382934.inf_amd64_cbf07db13ec1507d\B381983\atio6axx.dll
+0x00007ff972d10000 - 0x00007ff973180000 	C:\Windows\System32\SETUPAPI.dll
+0x00007ff92ce00000 - 0x00007ff92ce24000 	C:\Windows\SYSTEM32\dxva2.dll
+0x00007ff8f4d30000 - 0x00007ff8f4d6c000 	C:\Windows\System32\DriverStore\FileRepository\u0382934.inf_amd64_cbf07db13ec1507d\B381983\atig6txx.dll
+0x00007ff8fff60000 - 0x00007ff900113000 	C:\Windows\SYSTEM32\atiadlxx.dll
+0x00007ff95b440000 - 0x00007ff95b491000 	C:\Windows\SYSTEM32\pdh.dll
+0x00007ff9722b0000 - 0x00007ff972323000 	C:\Windows\System32\WINTRUST.dll
+0x00007ff972680000 - 0x00007ff9727dd000 	C:\Windows\System32\CRYPT32.dll
+0x00007ff971bb0000 - 0x00007ff971bc2000 	C:\Windows\SYSTEM32\MSASN1.dll
+0x00007ff967840000 - 0x00007ff96787b000 	C:\Windows\SYSTEM32\dxcore.dll
+0x00007ff93c680000 - 0x00007ff93c6de000 	C:\Users\Rayen\AppData\Local\Temp\lwjgl_Rayen\3.3.3+5\x64\lwjgl_opengl.dll
+0x00007ff95aa90000 - 0x00007ff95ab89000 	C:\Windows\SYSTEM32\textinputframework.dll
+0x0000000066b00000 - 0x0000000066b5a000 	C:\Users\Rayen\AppData\Local\Temp\libgdxRayen\5e84b8da\gdx-box2d64.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\Program Files\Java\jdk-17.0.18\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.19041.6456_none_60b8a6cb71f64256;C:\Program Files\Java\jdk-17.0.18\bin\server;C:\Users\Rayen\AppData\Local\Temp\libgdxRayen\2a9d7f76;C:\Users\Rayen\AppData\Local\Temp\lwjgl_Rayen\3.3.3+5\x64;C:\Windows\System32\DriverStore\FileRepository\u0382934.inf_amd64_cbf07db13ec1507d\B381983;C:\Users\Rayen\AppData\Local\Temp\libgdxRayen\5e84b8da
+
+VM Arguments:
+jvm_args: -Dfile.encoding=UTF-8 -Duser.country=US -Duser.language=en -Duser.variant 
+java_command: com.angrybirds.DesktopLauncher
+java_class_path (initial): C:\Users\Rayen\Desktop\Angry-Birds-Final-Fixed-main\build\classes\java\main;C:\Users\Rayen\Desktop\Angry-Birds-Final-Fixed-main\build\resources\main;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\com.badlogicgames.gdx\gdx-backend-lwjgl3\1.12.1\12a144cacb34f0392cd8354f798d99e4836a51a8\gdx-backend-lwjgl3-1.12.1.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\com.badlogicgames.gdx\gdx-box2d\1.12.1\6c37ed04f97d062f1bdc4afe1f583182e539a269\gdx-box2d-1.12.1.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\com.badlogicgames.gdx\gdx\1.12.1\a2d066c09329c457045c284c42d6f37122840aa\gdx-1.12.1.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\com.badlogicgames.gdx\gdx-platform\1.12.1\5737be5ce3a4e8f9f77c2d9ab95ab479f9c3705f\gdx-platform-1.12.1-natives-desktop.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\com.badlogicgames.gdx\gdx-box2d-platform\1.12.1\4e82228fcdd2e8a7673fe7952588acfdb33d7820\gdx-box2d-platform-1.12.1-natives-desktop.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\com.badlogicgames.gdx\gdx-jnigen-loader\2.3.1\2d472f69243631fbcb3d4c3f93dd2e137a6cb084\gdx-jnigen-loader-2.3.1.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\org.lwjgl\lwjgl-glfw\3.3.3\efa1eb78c5ccd840e9f329717109b5e892d72f8e\lwjgl-glfw-3.3.3.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\org.lwjgl\lwjgl-glfw\3.3.3\a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2\lwjgl-glfw-3.3.3-natives-linux.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\org.lwjgl\lwjgl-glfw\3.3.3\d9af485c32545b37dd5359b163161d42d7534dcf\lwjgl-glfw-3.3.3-natives-linux-arm32.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\org.lwjgl\lwjgl-glfw\3.3.3\492a0f11f85b85899a6568f07511160c1b87cd38\lwjgl-glfw-3.3.3-natives-linux-arm64.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\org.lwjgl\lwjgl-glfw\3.3.3\a1bf400f6bc64e6195596cb1430dafda46090751\lwjgl-glfw-3.3.3-natives-macos.jar;C:\Users\Rayen\.gradle\caches\modules-2\files-2.1\org.lwjgl\lwjgl-glfw\3.3.3\e
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 4194304                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 335544320                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 5347737600                                {product} {ergonomic}
+   size_t MaxNewSize                               = 3208642560                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 4194304                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 5347737600                             {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                           {product lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+PATH=C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\oraclexe\app\oracle\product\11.2.0\server\bin;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\instantclient12_2;C:\oraclexe\app\oracle\admin\XE;C:\oraclexe;C:\Program Files\dotnet\;C:\Program Files\Java\jdk-17.0.18\bin;C:\php-8.5.2;C:\Program Files\nodejs\;C:\Program Files\Microsoft SQL Server\170\Tools\Binn\;C:\Program Files\Microsoft SQL Server\Client SDK\ODBC\170\Tools\Binn\;C:\Program Files (x86)\IncrediBuild;C:\Users\Rayen\.local\bin;;C:\Program Files\Docker\Docker\resources\bin;C:\Users\Rayen\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\Rayen\AppData\Local\Programs\Python\Python312\;C:\Users\Rayen\AppData\Local\Programs\Python\Python313\Scripts\;C:\Users\Rayen\AppData\Local\Programs\Python\Python313\;C:\Users\Rayen\AppData\Local\Microsoft\WindowsApps;C:\msys64\ucrt64\bin;C:\Users\Rayen\AppData\Local\Programs\Ollama;C:\Program Files\JetBrains\CLion 2025.2.4\bin;C:\Users\Rayen\.dotnet\tools;C:\Users\Rayen\AppData\Local\Programs\Microsoft VS Code\bin;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\bin;C:\Program Files\JetBrains\PhpStorm 2025.3.2\bin;C:\Users\Rayen\AppData\Roaming\npm;C:\Users\Rayen\AppData\Local\GitHubDesktop\bin;C:\Users\Rayen\AppData\Local\Programs\MiKTeX\miktex\bin\x64\
+USERNAME=Rayen
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 142 Stepping 10, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 10 , 64 bit Build 19041 (10.0.19041.5915)
+OS uptime: 0 days 2:47 hours
+Hyper-V role detected
+
+CPU: total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 142 stepping 10 microcode 0xea, cx8, cmov, fxsr, ht, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, fma, vzeroupper, clflush, clflushopt, hv
+
+Memory: 4k page, system-wide physical 20389M (7085M free)
+TotalPageFile size 27557M (AvailPageFile size 9172M)
+current process WorkingSet (physical memory assigned to process): 220M, peak: 328M
+current process commit charge ("private bytes"): 598M, peak: 789M
+
+vm_info: Java HotSpot(TM) 64-Bit Server VM (17.0.18+8-LTS-264) for windows-amd64 JRE (17.0.18+8-LTS-264), built on Dec 18 2025 09:51:58 by "mach5run" with MS VC++ 17.13 (VS2022)
+
+END.
